@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { FaBehance, FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { person, services, socialLinks, web3formsKey } from "../../data/home-content";
 import CopyEmail from "../../components/ui/copy-email";
 import LocalTime from "../../components/ui/local-time";
 import { Arrow } from "../../components/ui/pill-button";
+
+const SOCIAL_ICONS = { LinkedIn: FaLinkedinIn, YouTube: FaYoutube, Behance: FaBehance, Instagram: FaInstagram, Facebook: FaFacebookF };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ENDPOINT = "https://api.web3forms.com/submit";
@@ -188,14 +191,20 @@ export default function ContactForm() {
             </div>
           </dl>
           <ul>
-            {socialLinks.map((link) => (
-              <li key={link.label}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
+            {socialLinks.map((link) => {
+              const Icon = SOCIAL_ICONS[link.label];
+              return (
+                <li key={link.label}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    <span className="hl-contact__social">
+                      {Icon && <i aria-hidden="true"><Icon /></i>}
+                      {link.label}
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </aside>
       </div>
