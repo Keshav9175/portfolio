@@ -166,7 +166,7 @@ export default function ContactForm() {
                 {status === "sending" ? "Sending…" : "Send message"}
                 <i aria-hidden="true"><Arrow /></i>
               </button>
-              <p>{web3formsKey ? "Goes straight to my inbox." : "Opens your email app with this filled in."}</p>
+              {!web3formsKey && <p>Opens your email app with this filled in.</p>}
             </div>
 
             {status === "error" && (

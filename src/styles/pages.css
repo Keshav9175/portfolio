@@ -13,7 +13,7 @@
 .hl-play i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--label, var(--primary)); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
 .hl-play i::before { content: ""; margin-left: 4px; border-block: 9px solid transparent; border-left: 14px solid var(--label-ink, var(--primary-ink)); }
 .hl-play:hover i { scale: 1.12; }
-.hl-accent { color: var(--primary); }
+.hl-accent { color: var(--primary-text); }
 
 /* ---------- Work: a project index with a floating preview, or a grid ---------- */
 .hl-idx { padding-block: 116px 130px; overflow-x: clip; }
@@ -85,7 +85,7 @@
    illustration, then one solid action and one outline action. */
 .hl-error { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 86vh; padding-block: 130px 80px; text-align: center; }
 .hl-error h1, .hl-error h2 { display: flex; flex-direction: column; font-size: clamp(36px, 3.8vw, 62px); font-weight: 900; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; animation: hl-up .9s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-error__accent { color: var(--primary); }
+.hl-error__accent { color: var(--primary-text); }
 .hl-error__text { max-width: 440px; margin-top: 16px; color: var(--muted); font-size: 18px; line-height: 1.55; text-wrap: balance; animation: hl-up .9s .06s cubic-bezier(.2, .9, .2, 1) backwards; }
 .hl-error__art { display: flex; align-items: center; margin-top: 40px; font-size: clamp(110px, 13vw, 200px); font-weight: 900; line-height: .82; letter-spacing: -.06em; user-select: none; animation: hl-up .9s .12s cubic-bezier(.2, .9, .2, 1) backwards; }
 .hl-error__art img { width: auto; height: .92em; margin-inline: -.02em; animation: hl-float 3.4s ease-in-out infinite; }
@@ -146,7 +146,7 @@
 .hl-player__clock { position: absolute; z-index: 2; top: clamp(18px, 2.2vw, 30px); right: clamp(18px, 2.2vw, 30px); display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; }
 .hl-player__clock i { width: 9px; height: 9px; border-radius: 50%; background: #17a673; box-shadow: 0 0 0 4px #17a67333; }
 .hl-player__name { font-size: clamp(36px, 3.6vw, 60px); font-weight: 900; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
-.hl-player__class { margin-top: 10px; color: var(--primary); font-size: clamp(17px, 1.4vw, 21px); font-weight: 700; }
+.hl-player__class { margin-top: 10px; color: var(--primary-text); font-size: clamp(17px, 1.4vw, 21px); font-weight: 700; }
 .hl-player__intro { max-width: 600px; margin-top: 16px; color: #4a4a4a; font-size: 18px; line-height: 1.6; }
 .hl-player__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
@@ -248,7 +248,7 @@
 .hl-field input, .hl-field textarea { display: block; width: 100%; padding: 14px 16px; border: 1.5px solid #0000001a; border-radius: 14px; background: #fff; color: #111; font: inherit; font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s; }
 .hl-field input::placeholder, .hl-field textarea::placeholder { color: #9a9a9a; }
 .hl-field input:hover, .hl-field textarea:hover { border-color: #00000033; }
-.hl-field input:focus, .hl-field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent); }
+.hl-field input:focus, .hl-field textarea:focus { border-color: var(--primary-text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 15%, transparent); }
 .hl-field textarea { min-height: 150px; line-height: 1.55; resize: vertical; }
 .hl-topics { display: flex; flex-wrap: wrap; gap: 8px; }
 .hl-topics button { height: 36px; padding: 0 14px; border: 1.5px solid #0000001a; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
@@ -282,10 +282,9 @@
 .hl-contact__side ul a { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #ffffff1a; font-size: 16px; font-weight: 700; transition: color .2s, padding .3s; }
 .hl-contact__side ul a { align-items: center; }
 .hl-contact__social { display: inline-flex; align-items: center; gap: 12px; }
-.hl-contact__social i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ffffff1a; color: #fff; transition: background .2s, color .2s; }
-.hl-contact__social svg { width: 15px; height: 15px; }
+.hl-contact__social i { display: grid; place-items: center; width: 18px; }
+.hl-contact__social svg { width: 17px; height: 17px; }
 .hl-contact__side ul a:hover { padding-left: 6px; color: var(--secondary); }
-.hl-contact__side ul a:hover .hl-contact__social i { background: var(--secondary); color: var(--secondary-ink); }
 
 /* Hire me: the short version for recruiters, beside a resume sheet. */
 .hl-hire { padding-block: 116px 40px; }

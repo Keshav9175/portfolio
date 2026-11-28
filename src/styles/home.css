@@ -1,9 +1,11 @@
 /* Home page layout. Every class is prefixed "hl-" so other pages are unaffected.
    The whole portfolio uses one typeface, TWKEverett. */
 .hl-page, .hl-nav, .hl-footer, .hl-lightbox {
-  /* Brand accents from the CREATIVE logo: purple leads, orange supports. */
+  /* Brand accents from the CREATIVE logo: purple for buttons and small details
+     (and as text), orange as the supporting colour. */
   --primary: #7a25f9;
   --primary-ink: #fff;
+  --primary-text: #7a25f9;
   --secondary: #fe7524;
   --secondary-ink: #111;
   --muted: #5f5f5f;
@@ -20,7 +22,7 @@
 }
 .hl-page { background: #fff; }
 .hl-wrap { width: 100%; padding-inline: var(--gutter); }
-.hl-page :focus-visible, .hl-footer :focus-visible, .hl-lightbox :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.hl-page :focus-visible, .hl-footer :focus-visible, .hl-lightbox :focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
 /* index.css sets overflow on both html and body, which stops the pinned project stage working. */
 body:has(.hl-page) { overflow: visible; }
 
