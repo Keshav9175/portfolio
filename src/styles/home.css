@@ -247,27 +247,34 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-letter__actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
 .hl-letter__actions button { min-width: 52px; height: 52px; padding-inline: 22px; border: 0; border-radius: 999px; background: #fff; color: #111; font: inherit; font-weight: 700; cursor: pointer; }
 
-/* ---------- Mobile hero: the desktop artwork stacked for a tall screen ----------
-   Each word is cropped from the 2880 × 1388 artwork with background-size and
-   background-position (a region x0..x1, y0..y1 of the image shows when
-   size = 1 / (x1 - x0) and position = x0 / (1 - (x1 - x0))).
-   "UI"  x .045–.248, y .30–.585   "UX"  x .724–.978, y .30–.585
-   The character x .25–.725, full height (narrow enough to leave out the letters). */
-.hl-mhero { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 100svh; padding: 92px var(--gutter) 24px; overflow: hidden; background: #fff; }
-.hl-mhero__word { display: block; background: url("/images/hero/front.webp") no-repeat; }
-.hl-mhero__word.is-ui { align-self: flex-start; width: 46%; aspect-ratio: 1.478; background-size: 492.6% auto; background-position: 5.65% 41.96%; animation: hl-rise-in .8s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-mhero__word.is-ux { width: 52%; aspect-ratio: 1.849; background-size: 393.7% auto; background-position: 97.05% 41.96%; animation: hl-rise-in .8s .16s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-mhero__face { position: relative; width: 100%; aspect-ratio: .9856; overflow: hidden; touch-action: pan-y; animation: hl-rise-in .8s .08s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-mhero__face img { position: absolute; top: 0; left: -52.6%; width: 210.5%; max-width: none; height: auto; user-select: none; -webkit-user-drag: none; }
-.hl-mhero__reveal { mask: url(#hl-mhero-mask); -webkit-mask: url(#hl-mhero-mask); }
-.hl-mhero__defs { position: absolute; width: 0; height: 0; }
-.hl-mhero__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.hl-mhero__badge { position: relative; display: grid; flex: none; place-items: center; width: 92px; height: 92px; }
-.hl-mhero__badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #111; animation: hl-spin 14s linear infinite; }
-.hl-mhero__badge img { width: 42px; height: 42px; object-fit: contain; }
-@keyframes hl-rise-in { from { opacity: 0; translate: 0 30px; } }
+/* ---------- Mobile hero ----------
+   Its own design for phones: name, one line, a purple card that takes the
+   rest of the screen, then the two buttons. The ring is sized from the card
+   width, and the card is never shorter than the ring needs. */
+.hl-mhero { display: flex; flex-direction: column; min-height: 100svh; padding: 84px var(--gutter) 20px; background: #fff; }
+.hl-mhero__name { display: flex; flex-direction: column; font-size: clamp(56px, 20.5vw, 150px); font-weight: 900; line-height: .84; letter-spacing: -.045em; text-transform: uppercase; }
+.hl-mhero__name span:last-child { color: var(--primary-text); }
+.hl-mhero__role { max-width: 30ch; margin-top: 16px; font-size: 18px; line-height: 1.4; color: #555; }
+.hl-mhero__card { position: relative; flex: 1 1 auto; min-height: min(calc((100vw - 2 * var(--gutter)) * .92), 470px); margin-top: 22px; display: grid; place-items: center; border-radius: 28px; background: var(--primary); overflow: hidden; }
+.hl-mhero__stage { position: relative; display: grid; place-items: center; width: min(86%, 440px); aspect-ratio: 1; }
+.hl-mhero__ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; animation: hl-spin 22s linear infinite; }
+.hl-mhero__float { position: relative; width: 56%; animation: hl-float 4s ease-in-out infinite; }
+.hl-mhero__face { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }
+.hl-mhero__cta { display: flex; flex-wrap: wrap; gap: 10px 6px; margin-top: 18px; }
+.hl-mhero__cta .hl-pill { gap: 5px; font-size: 15px; }
+.hl-mhero__cta .hl-pill__label, .hl-mhero__cta .hl-pill__arrow { height: 44px; }
+.hl-mhero__cta .hl-pill__label { padding-inline: 15px; }
+.hl-mhero__cta .hl-pill__arrow { width: 44px; }
+/* Short phones: a smaller ring so the buttons stay on the first screen. */
+@media (max-height: 720px) {
+  .hl-mhero { padding-top: 76px; }
+  .hl-mhero__role { margin-top: 12px; font-size: 16px; }
+  .hl-mhero__card { min-height: min(calc((100vw - 2 * var(--gutter)) * .74), 470px); margin-top: 16px; }
+  .hl-mhero__stage { width: min(70%, 440px); }
+}
 @keyframes hl-spin { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .hl-mhero__badge svg { animation: none; } .hl-mhero__reveal { display: none; } }
+@keyframes hl-float { 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { .hl-mhero__ring, .hl-mhero__float { animation: none; } }
 
 /* ---------- Phones: compact nav ----------
    The logo and all three links stay in one pill; "Work with me" goes, since

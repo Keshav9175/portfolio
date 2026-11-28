@@ -1,109 +1,55 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { gsap } from "gsap";
+import PillButton from "../../components/ui/pill-button";
 
-/* The home hero for phones: the desktop artwork, re-arranged for a tall
-   screen. The 3D "UI" letters sit on top, the character large in the middle
-   and "UX" below, all cropped from the same image. A liquid blob drifts across
-   the VR visor on its own and follows a finger, revealing the glasses version
-   underneath, like the desktop hero does with the mouse.
+/* The home hero for phones, made for a tall screen rather than cut from the
+   desktop artwork: the name, one line on what Keshav does, a purple card with
+   the avatar inside a slowly turning ring of words, and the two next steps.
+   The card stretches to fill what is left of the screen. Tapping the avatar
+   gives it a small bounce. */
 
-   Crops are fractions of the 2880 × 1388 artwork (see .hl-mhero in pages.css). */
-
-// The visor, where the blob wanders: centre and reach, as fractions of the image.
-const VISOR = { x: 0.51, y: 0.43, rx: 0.13, ry: 0.07 };
-const HOLD = 2500; // ms a touch keeps the blob before it drifts again
+const RING = "UI/UX DESIGN ✦ FRONTEND DEVELOPMENT ✦ CREATIVE ✦ ";
 
 export default function HeroMobile() {
   const face = useRef(null);
-  const back = useRef(null);
-  const blob = useRef(null);
-  const drop1 = useRef(null);
-  const drop2 = useRef(null);
-  const touch = useRef({ x: 0, y: 0, at: -Infinity });
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const img = back.current;
-    const lag1 = { x: 0, y: 0 };
-    const lag2 = { x: 0, y: 0 };
-    let running = false;
-
-    const update = (time) => {
-      const w = img.offsetWidth;
-      const h = img.offsetHeight;
-      if (!w) return;
-      const t = time / 1000;
-      const touched = performance.now() - touch.current.at < HOLD;
-      const x = touched ? touch.current.x : (VISOR.x + Math.sin(t * 0.7) * VISOR.rx) * w;
-      const y = touched ? touch.current.y : (VISOR.y + Math.sin(t * 1.3) * VISOR.ry) * h;
-      lag1.x += (x - lag1.x) * 0.1;
-      lag1.y += (y - lag1.y) * 0.1;
-      lag2.x += (x - lag2.x) * 0.07;
-      lag2.y += (y - lag2.y) * 0.07;
-      const s = w / 700; // sizes below are for a 700px-wide image
-      gsap.set(blob.current, { attr: { x: x - 85 * s, y: y - 36 * s, width: 170 * s, height: 72 * s, rx: 30 * s } });
-      gsap.set(drop1.current, { attr: { x: lag1.x - 30 * s, y: lag1.y - 18 * s, width: 60 * s, height: 36 * s, rx: 16 * s } });
-      gsap.set(drop2.current, { attr: { x: lag2.x - 25 * s, y: lag2.y - 15 * s, width: 50 * s, height: 30 * s, rx: 14 * s } });
-    };
-
-    // Only animate while the hero is on screen.
-    const seen = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !running) gsap.ticker.add(update);
-      if (!entry.isIntersecting && running) gsap.ticker.remove(update);
-      running = entry.isIntersecting;
-    });
-    seen.observe(face.current);
-    return () => {
-      seen.disconnect();
-      gsap.ticker.remove(update);
-    };
-  }, []);
-
-  const follow = (event) => {
-    const rect = back.current.getBoundingClientRect();
-    touch.current = { x: event.clientX - rect.left, y: event.clientY - rect.top, at: performance.now() };
+  const bounce = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(
+      face.current,
+      { scale: 0.84, rotate: -12 },
+      { scale: 1, rotate: 0, duration: 1.1, ease: "elastic.out(1, 0.35)", overwrite: true },
+    );
   };
 
   return (
     <section className="hl-mhero" aria-labelledby="mhero-title">
-      <h1 className="sr-only" id="mhero-title">Keshav Divate, UI/UX designer and frontend developer</h1>
-      <span className="hl-mhero__word is-ui" aria-hidden="true" />
+      <h1 className="hl-mhero__name" id="mhero-title">
+        <span>Keshav</span>
+        <span>Divate</span>
+      </h1>
+      <p className="hl-mhero__role">UI/UX designer and frontend developer, based in Pune.</p>
 
-      <div className="hl-mhero__face" ref={face} onPointerDown={follow} onPointerMove={follow} aria-hidden="true">
-        <img src="/images/hero/front.webp" alt="" fetchPriority="high" />
-        <img className="hl-mhero__reveal" ref={back} src="/images/hero/back.webp" alt="" />
-        <svg className="hl-mhero__defs" aria-hidden="true">
-          <defs>
-            <filter id="hl-mhero-ink" x="-60%" y="-60%" width="220%" height="220%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="1" />
-              <feDisplacementMap in="SourceGraphic" scale="70" />
-              <feGaussianBlur stdDeviation="3.5" />
-              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
-            </filter>
-            <mask id="hl-mhero-mask">
-              <g filter="url(#hl-mhero-ink)">
-                <rect ref={blob} fill="white" />
-                <rect ref={drop1} fill="white" />
-                <rect ref={drop2} fill="white" />
-              </g>
-            </mask>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="hl-mhero__foot">
-        <span className="hl-mhero__badge" aria-hidden="true">
-          <svg viewBox="0 0 300 300">
+      <div className="hl-mhero__card">
+        <div className="hl-mhero__stage" aria-hidden="true">
+          <svg className="hl-mhero__ring" viewBox="0 0 300 300">
             <defs>
-              <path id="hl-mhero-ring" d="M 150,150 m -120,0 a 120,120 0 1,1 240,0 a 120,120 0 1,1 -240,0" />
+              <path id="hl-mhero-ring" d="M 150,150 m -128,0 a 128,128 0 1,1 256,0 a 128,128 0 1,1 -256,0" />
             </defs>
-            <text fontSize="24" letterSpacing="3" fontWeight="600">
-              <textPath href="#hl-mhero-ring">✦ UI ✦ UX ✦ DESIGN ✦ CREATIVE ✦ WEB DEVELOPMENT</textPath>
+            <text fontSize="19" fontWeight="600" textLength="796" lengthAdjust="spacing">
+              <textPath href="#hl-mhero-ring">{RING}</textPath>
             </text>
           </svg>
-          <img src="/images/avatar.webp" alt="" />
-        </span>
-        <span className="hl-mhero__word is-ux" aria-hidden="true" />
+          {/* The float and the tap bounce sit on separate elements so they never fight. */}
+          <span className="hl-mhero__float">
+            <img ref={face} className="hl-mhero__face" src="/images/avatar.webp" alt="" fetchPriority="high" onPointerDown={bounce} />
+          </span>
+        </div>
+      </div>
+
+      <div className="hl-mhero__cta">
+        <PillButton label="See my work" to="/project" />
+        <PillButton label="Let's talk" to="/connect" variant="ghost" />
       </div>
     </section>
   );
