@@ -3,6 +3,11 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ErrorBoundary from "./error-boundary";
 import ErrorState from "../ui/error-state";
+import { reloadPage } from "./reload-page";
+
+vi.mock("./reload-page", () => ({ reloadPage: vi.fn() }));
+
+const STALE = "Failed to fetch dynamically imported module: /assets/work-abc123.js";
 
 function Crash({ message }) {
   throw new Error(message);
@@ -21,6 +26,8 @@ describe("ErrorBoundary", () => {
   beforeEach(() => {
     // React reports caught errors to the console; keep the test output clean.
     vi.spyOn(console, "error").mockImplementation(() => {});
+    sessionStorage.clear();
+    reloadPage.mockClear();
   });
 
   it("shows the page normally when nothing breaks", () => {
@@ -35,8 +42,16 @@ describe("ErrorBoundary", () => {
     expect(screen.getByRole("link", { name: /go to the home page/i })).toHaveAttribute("href", "/");
   });
 
-  it("tells visitors on an old tab that a newer version is ready", () => {
-    renderCrash("Failed to fetch dynamically imported module: /assets/work-abc123.js");
+  it("reloads an old tab by itself the first time a page file is missing", () => {
+    renderCrash(STALE);
+    expect(reloadPage).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+  });
+
+  it("asks instead when the reload just happened, so it never loops", () => {
+    sessionStorage.setItem("hl-stale-reload", String(Date.now()));
+    renderCrash(STALE);
+    expect(reloadPage).not.toHaveBeenCalled();
     expect(screen.getByRole("heading", { name: /a newer version is ready/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /reload page/i })).toBeInTheDocument();
   });
