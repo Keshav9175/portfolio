@@ -43,11 +43,12 @@ export const aboutPage = {
   intro: "I'm a passionate UI/UX designer and frontend developer who loves creating clean, user-focused digital experiences. I blend creativity with functionality to design interfaces that look good and are easy to use. I design in Figma, Adobe XD and Illustrator, then bring those designs to life with HTML, CSS, JavaScript and React.",
 };
 
-// The cinematic intro, built and rendered in ../about-intro-video (Remotion, composition AboutStory).
-// The previous video is still in Firebase at project-images/video/aboutvideo.mp4.
-export const aboutVideo = "/videos/about-story.mp4";
-// A frame from 0:12 ("Late nights. Clean pixels."), shown before the video plays.
-export const aboutVideoPoster = "/videos/about-story-poster.webp";
+// The showreel, built and rendered in ../about-intro-video (Remotion, composition AboutFlow).
+// Earlier versions (AboutStory, AboutIntro) are kept in ../about-intro-video/out; the first
+// video is still in Firebase at project-images/video/aboutvideo.mp4.
+export const aboutVideo = "/videos/about-flow.mp4";
+// A frame from 0:35 (the striped heart, "made with care"), shown before the video plays.
+export const aboutVideoPoster = "/videos/about-flow-poster.webp";
 
 // The crystal head emoji that trail the cursor at the top of the About page.
 // Kept in public/images/emotes so the page's opening loads without waiting on Firebase.

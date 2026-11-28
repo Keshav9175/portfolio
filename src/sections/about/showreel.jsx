@@ -68,7 +68,7 @@ export default function Showreel() {
             loop
             playsInline
             preload="metadata"
-            aria-label="Showreel: how Keshav works, from a pencil sketch to the finished product"
+            aria-label="Showreel: coloured ribbons connect ideas to interfaces, with Keshav's app, web and poster work"
           />
         </div>
       </figure>
