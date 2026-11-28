@@ -1,7 +1,6 @@
 import React, { Suspense, lazy, useCallback, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Loader from "./components/loader/loader";
-import DesktopOnly from "./components/layout/desktop-only";
 import ErrorBoundary from "./components/layout/error-boundary";
 
 // Lazy pages
@@ -29,7 +28,7 @@ export default function App() {
   const reveal = useCallback(() => setRevealed(true), []);
   const done = useCallback(() => setLoading(false), []);
 
-  // The admin pages skip the portfolio's loader, nav, footer and desktop-only notice.
+  // The admin pages skip the portfolio's loader, nav and footer.
   // Only /login and /admin (and pages under it); paths like /admin-login get the 404.
   const isAdmin = pathname === "/login" || pathname === "/login/" || pathname === "/admin" || pathname.startsWith("/admin/");
   if (isAdmin) {
@@ -48,32 +47,30 @@ export default function App() {
     <>
       {loading && <Loader onReveal={reveal} onComplete={done} />}
 
-      <DesktopOnly>
-        <div
-          className={`min-h-screen flex flex-col bg-white text-black ${revealed ? "opacity-100" : "opacity-0"}`}
-        >
-          <ScrollToTop />
-          <HomeNav />
+      <div
+        className={`min-h-screen flex flex-col bg-white text-black ${revealed ? "opacity-100" : "opacity-0"}`}
+      >
+        <ScrollToTop />
+        <HomeNav />
 
-          <main className="flex-1">
-            {/* A new key per address clears a crash once the visitor moves on. */}
-            <ErrorBoundary key={pathname}>
-              <Suspense fallback={null}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/project" element={<Work />} />
-                  <Route path="/connect" element={<Connect />} />
-                  <Route path="/single-project/:id" element={<CaseStudy />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
-            </ErrorBoundary>
-          </main>
+        <main className="flex-1">
+          {/* A new key per address clears a crash once the visitor moves on. */}
+          <ErrorBoundary key={pathname}>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/project" element={<Work />} />
+                <Route path="/connect" element={<Connect />} />
+                <Route path="/single-project/:id" element={<CaseStudy />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </main>
 
-          <HomeFooter />
-        </div>
-      </DesktopOnly>
+        <HomeFooter />
+      </div>
     </>
   );
 }

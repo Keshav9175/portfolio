@@ -36,7 +36,7 @@ body:has(.hl-page) { overflow: visible; }
 .hl-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
 button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
 .hl-pill__label, .hl-pill__arrow { height: 48px; background: #111; color: #fff; border-radius: 999px; display: grid; place-items: center; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
-.hl-pill__label { padding-inline: 23px; }
+.hl-pill__label { padding-inline: 23px; white-space: nowrap; }
 .hl-pill__arrow { width: 48px; }
 .hl-pill__arrow svg { width: 22px; }
 .hl-pill:hover .hl-pill__label { transform: translateX(-2px); }
@@ -141,6 +141,7 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-do__cards { display: grid; gap: 28px; padding-block: 12vh; }
 .hl-do__card { display: flex; flex-direction: column; height: min(76vh, 640px); padding: 24px; border-radius: 30px; scale: .93; transition: scale .5s cubic-bezier(.3, 1.3, .5, 1); }
 .hl-do__card--active { scale: 1; }
+.hl-do__cardhead { display: none; }
 .hl-do__card > ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .hl-do__card > ul li { padding: 6px 16px; border: 1px solid currentColor; border-radius: 999px; font-size: 15px; }
 
@@ -246,6 +247,39 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-letter__actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
 .hl-letter__actions button { min-width: 52px; height: 52px; padding-inline: 22px; border: 0; border-radius: 999px; background: #fff; color: #111; font: inherit; font-weight: 700; cursor: pointer; }
 
+/* ---------- Mobile hero: the desktop artwork stacked for a tall screen ----------
+   Each word is cropped from the 2880 × 1388 artwork with background-size and
+   background-position (a region x0..x1, y0..y1 of the image shows when
+   size = 1 / (x1 - x0) and position = x0 / (1 - (x1 - x0))).
+   "UI"  x .045–.248, y .30–.585   "UX"  x .724–.978, y .30–.585
+   The character x .25–.725, full height (narrow enough to leave out the letters). */
+.hl-mhero { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 100svh; padding: 92px var(--gutter) 24px; overflow: hidden; background: #fff; }
+.hl-mhero__word { display: block; background: url("/images/hero/front.webp") no-repeat; }
+.hl-mhero__word.is-ui { align-self: flex-start; width: 46%; aspect-ratio: 1.478; background-size: 492.6% auto; background-position: 5.65% 41.96%; animation: hl-rise-in .8s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-mhero__word.is-ux { width: 52%; aspect-ratio: 1.849; background-size: 393.7% auto; background-position: 97.05% 41.96%; animation: hl-rise-in .8s .16s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-mhero__face { position: relative; width: 100%; aspect-ratio: .9856; overflow: hidden; touch-action: pan-y; animation: hl-rise-in .8s .08s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-mhero__face img { position: absolute; top: 0; left: -52.6%; width: 210.5%; max-width: none; height: auto; user-select: none; -webkit-user-drag: none; }
+.hl-mhero__reveal { mask: url(#hl-mhero-mask); -webkit-mask: url(#hl-mhero-mask); }
+.hl-mhero__defs { position: absolute; width: 0; height: 0; }
+.hl-mhero__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.hl-mhero__badge { position: relative; display: grid; flex: none; place-items: center; width: 92px; height: 92px; }
+.hl-mhero__badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #111; animation: hl-spin 14s linear infinite; }
+.hl-mhero__badge img { width: 42px; height: 42px; object-fit: contain; }
+@keyframes hl-rise-in { from { opacity: 0; translate: 0 30px; } }
+@keyframes hl-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .hl-mhero__badge svg { animation: none; } .hl-mhero__reveal { display: none; } }
+
+/* ---------- Phones: compact nav ----------
+   The logo and all three links stay in one pill; "Work with me" goes, since
+   Connect is the same page. */
+@media (max-width: 640px) {
+  .hl-nav { top: 14px; justify-content: center; }
+  .hl-nav > .hl-pill { display: none; }
+  .hl-nav__bar { gap: 8px; height: 46px; padding: 0 4px 0 16px; }
+  .hl-nav__logo { height: 14px; }
+  .hl-nav__links a { height: 38px; padding: 0 12px; font-size: 14px; }
+}
+
 /* ---------- Footer with the particle word ---------- */
 .hl-footer { padding-block: 100px 34px; overflow: hidden; border-radius: 40px 40px 0 0; background: #0d0d0e; color: #f4f4f2; }
 .hl-footer__top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
@@ -277,4 +311,53 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 
 @media (max-width: 1200px) {
   .hl-envelopes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 90px; }
+}
+
+/* ---------- Phones ----------
+   One column everywhere. Mouse-only play (dragging desk items, the sticky
+   service list) gives way to plain, scrollable layouts. */
+@media (max-width: 767px) {
+  .hl-title { font-size: clamp(30px, 9.6vw, 60px); }
+  .hl-heading { margin-bottom: 28px; }
+  .hl-heading > p, .hl-heading__side { font-size: 16px; text-align: left; }
+
+  /* Selected work slides: a near full-width screenshot, details stacked below. */
+  .hl-work__hud { top: 80px; }
+  .hl-work__hud h2 { font-size: 13px; }
+  .hl-slide__frame { top: 43%; width: 88vw; }
+  .hl-slide__card { border-radius: 20px; }
+  .hl-slide__info { flex-direction: column; align-items: flex-start; gap: 16px; bottom: 4vh; }
+  .hl-slide__info h3 { font-size: 32px; }
+  .hl-slide__info p { font-size: 16px; }
+  .hl-slide__open { padding: 6px 6px 6px 20px; font-size: 14px; }
+  .hl-slide__open i { width: 40px; height: 40px; }
+
+  /* About me desk: paper, then the ID badge, then a pinboard of notes and stickers. */
+  .hl-about { padding-block: 90px 70px; }
+  .hl-about .hl-heading__side { display: none; }
+  .hl-desk { display: flex; flex-direction: column; gap: 18px; height: auto; padding: 14px; border-radius: 24px; }
+  .hl-paper { position: relative; left: auto; top: auto; width: auto; padding: 28px 22px 24px; }
+  .hl-badge { position: relative; left: auto; width: 100%; height: 420px; }
+  .hl-badge__card { touch-action: pan-y; }
+  .hl-desk__items { position: relative; inset: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; padding-bottom: 6px; }
+  .hl-item { position: relative; left: auto !important; top: auto !important; touch-action: auto; cursor: default; }
+  .hl-item:hover { scale: 1; }
+  .hl-note, .hl-snap { width: calc(50% - 7px); }
+  .hl-sticker { width: 58px; height: 58px; border-width: 4px; }
+
+  /* What I do: the cards in a column, each with its own name and line. */
+  .hl-do { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 10px 80px; }
+  .hl-do__side { position: static; height: auto; padding-top: 0; }
+  .hl-do__side ol { display: none; }
+  .hl-do__cards { gap: 16px; padding-block: 8px 0; }
+  .hl-do__card { height: auto; padding: 18px; border-radius: 24px; scale: 1; }
+  .hl-do__cardhead { display: block; margin-bottom: 16px; }
+  .hl-do__cardhead h3 { font-size: 26px; font-weight: 900; line-height: 1; text-transform: uppercase; }
+  .hl-do__cardhead p { margin-top: 8px; font-size: 16px; line-height: 1.45; opacity: .9; }
+  .hl-do__card .hl-media { flex: none; aspect-ratio: 4 / 3; }
+
+  /* Footer */
+  .hl-footer__ask { font-size: 38px; }
+  .hl-footer__mail { font-size: 15px; padding: 14px 22px; }
+  .hl-footer__bottom p { align-items: flex-start; }
 }

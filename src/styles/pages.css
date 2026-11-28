@@ -323,3 +323,39 @@
 @media (max-width: 1200px) {
   .hl-ach__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  /* Section spacing is tighter on a small screen. */
+  .hl-ach, .hl-tools, .hl-reel { padding-block: 80px 20px; }
+  .hl-coop { padding-block: 80px 90px; }
+
+  /* About: player card in one column, the time badge on top. */
+  .hl-mood { min-height: 78svh; padding-block: 100px 40px; }
+  .hl-player__stage { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 18px; padding: 22px 20px 28px; border-radius: 26px; }
+  .hl-player__clock { position: static; justify-self: start; }
+  .hl-player__hero { max-width: 250px; }
+  .hl-player__name { font-size: 40px; }
+  .hl-player__intro { font-size: 16px; }
+
+  /* Achievements: two columns; the last card spans both. */
+  .hl-ach__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hl-ach__grid li { min-height: 250px; padding: 16px; border-radius: 22px; }
+  .hl-ach__grid li:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 200px; }
+  .hl-ach__grid li:hover { translate: none; }
+  .hl-ach__value { font-size: 44px; }
+  .hl-ach__value--text { font-size: 32px; }
+  .hl-ach__label { font-size: 15px; }
+
+  /* Tools I use: the icons in a row above the heading instead of around it. */
+  .hl-tools__stage { display: flex; flex-direction: column; min-height: 0; padding: 30px 18px 34px; border-radius: 26px; }
+  .hl-tools__lines { display: none; }
+  .hl-tools__floats { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 28px; }
+  .hl-tools__float { position: relative; left: auto !important; top: auto !important; width: 50px !important; translate: none; scale: 1; }
+  .hl-tools__head > p { font-size: 16px; }
+  .hl-tools__notes { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 28px; }
+
+  /* Co-op: two logos per row. */
+  .hl-coop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hl-coop__grid li { height: 150px; border-radius: 22px; }
+}

@@ -60,6 +60,11 @@ export default function Services() {
             aria-label={service.name}
             key={service.name}
           >
+            {/* On phones the list beside the cards is hidden, so each card names itself. */}
+            <header className="hl-do__cardhead">
+              <h3>{service.name}</h3>
+              <p>{service.text}</p>
+            </header>
             <ServiceMedia media={service.media} projects={projects} posters={posters} />
             <ul>
               {service.items.map((item) => <li key={item}>{item}</li>)}
