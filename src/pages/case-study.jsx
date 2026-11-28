@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { collection, getDocs } from "firebase/firestore/lite";
 import { db } from "../data/db";
-import { Arrow } from "../components/ui/pill-button";
+import { ERROR_EMOJI } from "../components/ui/error-emoji";
+import ErrorState from "../components/ui/error-state";
+import PillButton, { Arrow } from "../components/ui/pill-button";
 
 const typeOf = (project) => {
   const tag = project.tag?.trim().toLowerCase();
@@ -42,16 +44,20 @@ function useProjectList() {
   return state;
 }
 
-function Message({ title, text }) {
+function NotFound() {
   return (
-    <section className="hl-case__message hl-wrap">
-      <h1>{title}</h1>
-      <p>{text}</p>
-      <Link className="hl-send" to="/project">
-        See all work
-        <i aria-hidden="true"><Arrow /></i>
-      </Link>
-    </section>
+    <ErrorState code="404" emoji={ERROR_EMOJI.lost} label="Project not found" title="This project isn't here" text="It may have been moved or removed. The rest of my work is one click away.">
+      <PillButton label="See all work" to="/project" />
+    </ErrorState>
+  );
+}
+
+function LoadFailed() {
+  return (
+    <ErrorState code="500" emoji={ERROR_EMOJI.offline} label="Couldn't load" title="This project didn't load" text="Check your internet connection and try again.">
+      <PillButton label="Try again" onClick={() => window.location.reload()} />
+      <PillButton label="See all work" to="/project" />
+    </ErrorState>
   );
 }
 
@@ -61,10 +67,10 @@ export default function CaseStudy() {
   const { status, projects } = useProjectList();
 
   if (status === "loading") return <div className="hl-page hl-case__loading" aria-busy="true" />;
-  if (status === "error") return <div className="hl-page"><Message title="Couldn't load this project" text="Please check your connection and try again." /></div>;
+  if (status === "error") return <div className="hl-page"><LoadFailed /></div>;
 
   const index = projects.findIndex((p) => p.id === id);
-  if (index < 0) return <div className="hl-page"><Message title="Project not found" text="It may have been moved or removed." /></div>;
+  if (index < 0) return <div className="hl-page"><NotFound /></div>;
 
   const project = projects[index];
   const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;

@@ -8,12 +8,14 @@ export function Arrow() {
   );
 }
 
-/** The black "label + round arrow" button pair. */
-export default function PillButton({ label, to }) {
-  return (
-    <Link className="hl-pill" to={to}>
+/** The black "label + round arrow" button pair: a link with `to`, otherwise a button. */
+export default function PillButton({ label, to, onClick }) {
+  const inner = (
+    <>
       <span className="hl-pill__label">{label}</span>
       <span className="hl-pill__arrow"><Arrow /></span>
-    </Link>
+    </>
   );
+  if (to) return <Link className="hl-pill" to={to}>{inner}</Link>;
+  return <button type="button" className="hl-pill" onClick={onClick}>{inner}</button>;
 }
