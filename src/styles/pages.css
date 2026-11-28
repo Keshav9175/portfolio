@@ -10,8 +10,8 @@
 .hl-copy button { padding: 4px 12px; border: 1px solid #0000002e; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
 .hl-copy button:hover { background: #111; color: #fff; }
 .hl-play { display: inline-flex; align-items: center; gap: 14px; padding: 7px 26px 7px 7px; border-radius: 999px; background: #111; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; transition: background .25s; }
-.hl-play i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--label, var(--primary)); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
-.hl-play i::before { content: ""; margin-left: 4px; border-block: 9px solid transparent; border-left: 14px solid var(--label-ink, var(--primary-ink)); }
+.hl-play i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--label, #fff); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.hl-play i::before { content: ""; margin-left: 4px; border-block: 9px solid transparent; border-left: 14px solid var(--label-ink, #111); }
 .hl-play:hover i { scale: 1.12; }
 .hl-accent { color: var(--primary-text); }
 
@@ -258,7 +258,8 @@
 .hl-contact__send p { color: var(--muted); font-size: 14px; }
 /* The main button on this page: black pill with a purple arrow. */
 .hl-send { display: inline-flex; align-items: center; gap: 14px; padding: 6px 6px 6px 26px; border: 0; border-radius: 999px; background: #111; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: translate .3s cubic-bezier(.3, 1.6, .5, 1); }
-.hl-send i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); transition: rotate .35s cubic-bezier(.3, 1.6, .5, 1); }
+/* Black pill buttons carry a white circle with a black arrow. */
+.hl-send i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #111; transition: rotate .35s cubic-bezier(.3, 1.6, .5, 1); }
 .hl-send i svg { width: 20px; }
 .hl-send:hover { translate: 0 -2px; }
 .hl-send:hover i { rotate: 45deg; }
