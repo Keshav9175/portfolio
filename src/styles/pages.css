@@ -79,16 +79,14 @@
   .hl-idx__list:hover .hl-row:not(:hover) { opacity: 1; }
 }
 
-/* ---------- Error screens: the code drawn large with an emoji for the zero ---------- */
-.hl-error { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px 5vw; min-height: 82vh; padding-block: 118px 60px; }
-.hl-error__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; animation: hl-up .9s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-error__copy .hl-label { color: var(--muted); }
-.hl-error__copy h1, .hl-error__copy h2 { font-size: clamp(40px, 4.4vw, 72px); font-weight: 900; line-height: .95; letter-spacing: -.04em; text-transform: uppercase; }
-.hl-error__copy > p:not(.hl-label) { max-width: 460px; color: var(--muted); font-size: 18px; line-height: 1.5; }
-.hl-error__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-.hl-error__art { display: flex; justify-content: center; align-items: center; font-size: clamp(130px, 17vw, 300px); font-weight: 900; line-height: .8; letter-spacing: -.06em; user-select: none; animation: hl-up .9s .1s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-error__art img { width: auto; height: .95em; margin-inline: -.04em; animation: hl-float 3.4s ease-in-out infinite; }
-@media (max-width: 900px) { .hl-error { grid-template-columns: minmax(0, 1fr); } .hl-error__art { order: -1; } }
+/* ---------- Error screens: centred, the code drawn large with an emoji for the zero ---------- */
+.hl-error { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 86vh; padding-block: 120px 70px; text-align: center; }
+.hl-error__art { display: flex; align-items: center; font-size: clamp(150px, 21vw, 320px); font-weight: 900; line-height: .82; letter-spacing: -.06em; user-select: none; animation: hl-up .9s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-error__art img { width: auto; height: .92em; margin-inline: -.02em; animation: hl-float 3.4s ease-in-out infinite; }
+.hl-error h1, .hl-error h2 { display: flex; flex-direction: column; margin-top: 34px; font-size: clamp(36px, 4vw, 64px); font-weight: 900; line-height: .95; letter-spacing: -.04em; text-transform: uppercase; animation: hl-up .9s .08s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-error__accent { color: var(--primary); }
+.hl-error__text { max-width: 440px; margin-top: 16px; color: var(--muted); font-size: 18px; line-height: 1.5; }
+.hl-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; animation: hl-up .9s .16s cubic-bezier(.2, .9, .2, 1) backwards; }
 
 /* ---------- Project page: a case study ---------- */
 .hl-case { padding-bottom: 120px; }

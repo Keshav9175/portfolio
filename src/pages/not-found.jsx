@@ -9,8 +9,8 @@ export default function NotFound() {
       <ErrorState
         code="404"
         emoji={ERROR_EMOJI.lost}
-        label="Page not found"
-        title="This page doesn't exist"
+        title="Sorry, there's"
+        accent="nothing here"
         text="The link may be old, or the address may have a typo."
       >
         <PillButton label="Go to the home page" to="/" />

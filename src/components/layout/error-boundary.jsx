@@ -32,8 +32,8 @@ export default class ErrorBoundary extends Component {
           <ErrorState
             code="Oops"
             emoji={ERROR_EMOJI.offline}
-            label="Site updated"
-            title="A newer version is ready"
+            title="A newer version"
+            accent="is ready"
             text="The site changed while this tab was open. Reload to get the latest version."
           >
             <PillButton label="Reload page" onClick={reload} />
@@ -47,8 +47,8 @@ export default class ErrorBoundary extends Component {
         <ErrorState
           code="500"
           emoji={ERROR_EMOJI.broken}
-          label="Something went wrong"
-          title="This page didn't load"
+          title="Something"
+          accent="went wrong"
           text="Something broke on my side. Reloading usually fixes it; if not, the home page still works."
         >
           <PillButton label="Reload page" onClick={reload} />

@@ -30,19 +30,28 @@ export default function ParticleWord({ word }) {
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
+      // The canvas reaches past its slot (into the side margins and --bleed-y
+      // above and below) so blasted dots have room; the word stays sized to the slot.
+      const parent = getComputedStyle(canvas.parentElement);
+      const slot = canvas.parentElement.clientWidth - parseFloat(parent.paddingLeft) - parseFloat(parent.paddingRight);
+      const bleedX = Math.max(0, (width - slot) / 2);
+      const bleedY = parseFloat(getComputedStyle(canvas).getPropertyValue("--bleed-y")) || 0;
+      const boxW = width - bleedX * 2;
+      const boxH = height - bleedY * 2;
+
       const sample = document.createElement("canvas");
       sample.width = Math.round(width);
       sample.height = Math.round(height);
       const s = sample.getContext("2d", { willReadFrequently: true });
       s.font = "italic 900 100px TWKEverett, sans-serif";
-      const size = Math.min((100 * width * 0.96) / s.measureText(word).width, height * 0.98);
+      const size = Math.min((100 * boxW * 0.96) / s.measureText(word).width, boxH * 0.98);
       s.font = `italic 900 ${size}px TWKEverett, sans-serif`;
       s.textAlign = "center";
       s.textBaseline = "middle";
       s.fillText(word, width / 2, height / 2);
       const { data } = s.getImageData(0, 0, sample.width, sample.height);
 
-      const gap = Math.max(5, Math.round(width / 230));
+      const gap = Math.max(5, Math.round(boxW / 230));
       dots = [];
       for (let y = 0; y < sample.height; y += gap) {
         for (let x = 0; x < sample.width; x += gap) {

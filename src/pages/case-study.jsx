@@ -46,7 +46,7 @@ function useProjectList() {
 
 function NotFound() {
   return (
-    <ErrorState code="404" emoji={ERROR_EMOJI.lost} label="Project not found" title="This project isn't here" text="It may have been moved or removed. The rest of my work is one click away.">
+    <ErrorState code="404" emoji={ERROR_EMOJI.lost} title="This project" accent="isn't here" text="It may have been moved or removed. The rest of my work is one click away.">
       <PillButton label="See all work" to="/project" />
     </ErrorState>
   );
@@ -54,7 +54,7 @@ function NotFound() {
 
 function LoadFailed() {
   return (
-    <ErrorState code="500" emoji={ERROR_EMOJI.offline} label="Couldn't load" title="This project didn't load" text="Check your internet connection and try again.">
+    <ErrorState code="500" emoji={ERROR_EMOJI.offline} title="This project" accent="didn't load" text="Check your internet connection and try again.">
       <PillButton label="Try again" onClick={() => window.location.reload()} />
       <PillButton label="See all work" to="/project" />
     </ErrorState>
@@ -145,7 +145,7 @@ export default function CaseStudy() {
 
         {next && (
           <section className="hl-case__next hl-wrap" aria-label="Next project">
-            <Link className="hl-case__nextcard" to={`/single-project/${next.id}`}>
+            <Link className="hl-case__nextcard" to={`/single-project/${next.id}`} aria-label={`Next project: ${next.title}`}>
               <span className="hl-case__nexttext">
                 <span className="hl-label">Next project</span>
                 <span className="hl-case__nexttitle">{next.title}</span>
