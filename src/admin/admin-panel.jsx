@@ -30,7 +30,7 @@ function SideNav() {
   return (
     <nav aria-label="Admin sections" className="grid gap-1">
       {NAV.map((item) => {
-        const { path, label, color, Icon } = item;
+        const { path, label, Icon } = item;
         return (
           <NavLink
             key={label}
@@ -40,7 +40,6 @@ function SideNav() {
           >
             <Icon className="h-[18px] w-[18px] flex-none" aria-hidden="true" />
             <span className="flex-1">{label}</span>
-            {path && <span className="h-2.5 w-2.5 rounded-full ring-1 ring-white/40" style={{ background: color }} aria-hidden="true" />}
           </NavLink>
         );
       })}
@@ -51,14 +50,13 @@ function SideNav() {
 function TopNav() {
   return (
     <nav aria-label="Admin sections" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3">
-      {NAV.map(({ path, label, color }) => (
+      {NAV.map(({ path, label }) => (
         <NavLink
           key={label}
           to={`/admin/${path}`}
           end={path === ""}
           className={({ isActive }) => `flex flex-none items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${isActive ? "border-white bg-white font-medium text-[var(--ink)]" : "border-white/20 text-white/80"}`}
         >
-          {path && <span className="h-2 w-2 rounded-full ring-1 ring-white/40" style={{ background: color }} aria-hidden="true" />}
           {label}
         </NavLink>
       ))}
