@@ -6,7 +6,9 @@ import { aboutVideo, aboutVideoPoster } from "../../data/home-content";
  * out to the full width as it scrolls into view, the way showreels open on many
  * Awwwards sites, and like the edge-to-edge film on Siya Tanwar's portfolio.
  * It loops on its own with no controls, playing while on screen and resting
- * when scrolled away. The clip has no sound.
+ * when scrolled away; it only downloads once it first comes into view. With
+ * reduced motion it stays still and shows the browser's own controls instead.
+ * The clip has no sound.
  */
 export default function Showreel() {
   const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,13 +40,14 @@ export default function Showreel() {
     };
   }, [still]);
 
-  // Play while mostly on screen, pause when scrolled away.
+  // Play while mostly on screen, pause when scrolled away. The file only starts
+  // downloading the first time it comes into view (preload="none", no autoplay).
   useEffect(() => {
     if (still) return undefined;
     const v = video.current;
     const watch = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) v.play().catch(() => {});
-      if (!entry.isIntersecting && !v.paused) v.pause();
+      else v.pause();
     }, { threshold: 0.45 });
     watch.observe(stage.current);
     return () => watch.disconnect();
@@ -63,11 +66,11 @@ export default function Showreel() {
             ref={video}
             src={aboutVideo}
             poster={aboutVideoPoster}
-            autoPlay={!still}
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
+            controls={still}
             aria-label="Showreel: coloured ribbons connect ideas to interfaces, with Keshav's app, web and poster work"
           />
         </div>

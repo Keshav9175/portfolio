@@ -52,6 +52,10 @@ function AddClient({ nextOrder, onAdded }) {
   );
 }
 
+// The built-in logos (shown while no clients are saved) point at these files,
+// so deleting or replacing an imported one must not remove the file itself.
+const usedByFallback = (url) => builtIn.some((client) => client.logo === url);
+
 export default function ClientsManager() {
   const { items, loading, error, setError, reload, move, nextOrder, removeLocal } = useCollection("clients");
   const [importing, setImporting] = useState(false);
@@ -89,7 +93,7 @@ export default function ClientsManager() {
     try {
       const logo = await uploadImage(file, "clients");
       await updateDoc(doc(db, "clients", client.id), { logo, updatedAt: serverTimestamp() });
-      await deleteUploadedFile(client.logo);
+      if (!usedByFallback(client.logo)) await deleteUploadedFile(client.logo);
       toast(`${client.name}'s logo replaced.`);
       reload();
     } catch (e) {
@@ -102,7 +106,7 @@ export default function ClientsManager() {
     try {
       removeLocal(client.id);
       await deleteDoc(doc(db, "clients", client.id));
-      await deleteUploadedFile(client.logo);
+      if (!usedByFallback(client.logo)) await deleteUploadedFile(client.logo);
       toast(`${client.name} removed.`);
     } catch (e) {
       toast(`Couldn't delete: ${e.message}`, "error");

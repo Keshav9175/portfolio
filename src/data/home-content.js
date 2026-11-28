@@ -4,6 +4,7 @@ export const person = {
   lastName: "Divate",
   email: "keshavdivate86@gmail.com",
   phone: "+91-9175853875",
+  location: "Pune, Maharashtra",
   // Put the PDF at public/resume.pdf.
   resume: "/resume.pdf",
 };

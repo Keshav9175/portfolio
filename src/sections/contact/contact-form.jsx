@@ -186,6 +186,10 @@ export default function ContactForm() {
               <dd><a href={`tel:${person.phone.replaceAll("-", "")}`}>{person.phone}</a></dd>
             </div>
             <div>
+              <dt>Location</dt>
+              <dd>{person.location}</dd>
+            </div>
+            <div>
               <dt>My time</dt>
               <dd>India · <LocalTime /></dd>
             </div>

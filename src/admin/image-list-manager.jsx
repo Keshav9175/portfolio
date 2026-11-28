@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { deleteUploadedFile, uploadImage } from "./admin-firebase";
 import { ImageGrid, UploadBar } from "./image-grid";
 import { sectionFor } from "./sections";
@@ -13,13 +13,22 @@ export default function ImageListManager({ section, collection, docId, field, fo
   const [progress, setProgress] = useState(null);
   const toast = useToast();
 
+  // One change at a time: each change saves the whole list, so two running at
+  // once (say a delete during an upload) would overwrite each other.
+  const busy = useRef(false);
   const run = async (work, done) => {
+    if (busy.current) {
+      toast("Please wait until the current change finishes.", "error");
+      return;
+    }
+    busy.current = true;
     try {
       await work();
       if (done) toast(done);
     } catch (e) {
       toast(`Something went wrong: ${e.message}`, "error");
     } finally {
+      busy.current = false;
       setProgress(null);
     }
   };

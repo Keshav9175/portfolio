@@ -68,6 +68,8 @@ function ListView({ projects }) {
   const area = useRef(null);
   const preview = useRef(null);
   const [hover, setHover] = useState(null);
+  // The full-size covers load only once someone first points at a row.
+  const [armed, setArmed] = useState(false);
   const place = usePreviewFollow(area, preview);
 
   const point = (event) => {
@@ -80,6 +82,7 @@ function ListView({ projects }) {
     const [x, y] = point(event);
     place.current?.(x, y, hover === null);
     setHover(i);
+    setArmed(true);
   };
 
   // For keyboard users the preview sits beside the focused row.
@@ -88,6 +91,7 @@ function ListView({ projects }) {
     const row = event.currentTarget.getBoundingClientRect();
     place.current?.(box.width * 0.62, row.top - box.top + row.height / 2, hover === null);
     setHover(i);
+    setArmed(true);
   };
 
   return (
@@ -126,7 +130,7 @@ function ListView({ projects }) {
 
       <div className={`hl-idx__preview${hover !== null ? " is-on" : ""}`} ref={preview} aria-hidden="true">
         <div className="hl-idx__frame" style={{ "--i": hover ?? 0 }}>
-          {projects.map((project) => <img src={project.thumbnail} alt="" key={project.id} />)}
+          {armed && projects.map((project) => <img src={project.thumbnail} alt="" key={project.id} />)}
         </div>
         <span className="hl-idx__view">View</span>
       </div>

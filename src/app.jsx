@@ -30,12 +30,15 @@ export default function App() {
   const done = useCallback(() => setLoading(false), []);
 
   // The admin pages skip the portfolio's loader, nav, footer and desktop-only notice.
-  if (pathname === "/login" || pathname.startsWith("/admin")) {
+  // Only /login and /admin (and pages under it); paths like /admin-login get the 404.
+  const isAdmin = pathname === "/login" || pathname === "/login/" || pathname === "/admin" || pathname.startsWith("/admin/");
+  if (isAdmin) {
     return (
       <Suspense fallback={null}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/admin/*" element={<AdminPanel />} />
+          <Route path="*" element={<Login />} />
         </Routes>
       </Suspense>
     );
