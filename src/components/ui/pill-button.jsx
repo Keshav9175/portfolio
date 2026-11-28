@@ -8,14 +8,18 @@ export function Arrow() {
   );
 }
 
-/** The black "label + round arrow" button pair: a link with `to`, otherwise a button. */
-export default function PillButton({ label, to, onClick }) {
+/**
+ * The "label + round arrow" button pair: a link with `to`, otherwise a button.
+ * The default is solid black; variant="ghost" is an outline for a secondary action.
+ */
+export default function PillButton({ label, to, onClick, variant }) {
+  const className = variant === "ghost" ? "hl-pill hl-pill--ghost" : "hl-pill";
   const inner = (
     <>
       <span className="hl-pill__label">{label}</span>
       <span className="hl-pill__arrow"><Arrow /></span>
     </>
   );
-  if (to) return <Link className="hl-pill" to={to}>{inner}</Link>;
-  return <button type="button" className="hl-pill" onClick={onClick}>{inner}</button>;
+  if (to) return <Link className={className} to={to}>{inner}</Link>;
+  return <button type="button" className={className} onClick={onClick}>{inner}</button>;
 }

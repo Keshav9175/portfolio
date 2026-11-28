@@ -52,7 +52,7 @@ export default class ErrorBoundary extends Component {
           text="Something broke on my side. Reloading usually fixes it; if not, the home page still works."
         >
           <PillButton label="Reload page" onClick={reload} />
-          <PillButton label="Go to the home page" to="/" />
+          <PillButton label="Go to the home page" to="/" variant="ghost" />
         </ErrorState>
       </div>
     );

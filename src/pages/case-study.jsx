@@ -56,7 +56,7 @@ function LoadFailed() {
   return (
     <ErrorState code="500" emoji={ERROR_EMOJI.offline} title="This project" accent="didn't load" text="Check your internet connection and try again.">
       <PillButton label="Try again" onClick={() => window.location.reload()} />
-      <PillButton label="See all work" to="/project" />
+      <PillButton label="See all work" to="/project" variant="ghost" />
     </ErrorState>
   );
 }

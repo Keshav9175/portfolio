@@ -14,7 +14,7 @@ export default function NotFound() {
         text="The link may be old, or the address may have a typo."
       >
         <PillButton label="Go to the home page" to="/" />
-        <PillButton label="See my work" to="/project" />
+        <PillButton label="See my work" to="/project" variant="ghost" />
       </ErrorState>
     </div>
   );
