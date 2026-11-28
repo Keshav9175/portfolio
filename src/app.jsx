@@ -1,23 +1,23 @@
 import React, { Suspense, lazy, useCallback, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import Loader from "./components/loader";
-import DesktopOnly from "./components/desktop-only";
+import Loader from "./components/loader/loader";
+import DesktopOnly from "./components/layout/desktop-only";
 
 // Lazy pages
 const Home = lazy(() => import("./pages/home"));
 const About = lazy(() => import("./pages/about"));
-const Projects = lazy(() => import("./pages/project"));
+const Work = lazy(() => import("./pages/work"));
 const Connect = lazy(() => import("./pages/connect"));
-const SingleProject = lazy(() => import("./components/projects/single-project"));
+const CaseStudy = lazy(() => import("./pages/case-study"));
 const NotFound = lazy(() => import("./pages/not-found"));
 // Admin pages load separately, so visitors never download them.
 const Login = lazy(() => import("./admin/login"));
 const AdminPanel = lazy(() => import("./admin/admin-panel"));
 
 // Immediate components
-import HomeNav from "./components/home-layout/nav";
-import HomeFooter from "./components/home-layout/footer";
-import ScrollToTop from "./scroll-to-top";
+import HomeNav from "./components/layout/nav";
+import HomeFooter from "./components/layout/footer";
+import ScrollToTop from "./components/layout/scroll-to-top";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -56,9 +56,9 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
-                <Route path="/project" element={<Projects />} />
+                <Route path="/project" element={<Work />} />
                 <Route path="/connect" element={<Connect />} />
-                <Route path="/single-project/:id" element={<SingleProject />} />
+                <Route path="/single-project/:id" element={<CaseStudy />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

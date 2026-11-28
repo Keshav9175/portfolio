@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import { SiClaude } from "react-icons/si";
 import { aboutMe } from "../../data/home-content";
 import IdBadge from "./id-badge";
-import PillButton from "./pill-button";
-import { useProjects, useSkillIcons } from "./use-home-data";
+import PillButton from "../../components/ui/pill-button";
+import { useProjects, useSkillIcons } from "../../data/use-site-data";
 
 /** Resting places for the tool stickers: [left %, top %, tilt in degrees]. */
 const STICKERS = [

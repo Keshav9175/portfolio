@@ -1,7 +1,7 @@
 import { person } from "../../data/home-content";
-import LocalTime from "../home-layout/local-time";
-import { Arrow } from "../home-layout/pill-button";
-import { useResume } from "../home-layout/use-home-data";
+import LocalTime from "../../components/ui/local-time";
+import { Arrow } from "../../components/ui/pill-button";
+import { useResume } from "../../data/use-site-data";
 
 /** For recruiters: the short version, with the resume one click away. */
 export default function HireMe() {

@@ -1,4 +1,4 @@
-import { useClients } from "../home-layout/use-home-data";
+import { useClients } from "../../data/use-site-data";
 import Achievements from "./achievements";
 import MoodBand from "./mood-band";
 import PlayerCard from "./player-card";

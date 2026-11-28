@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { services } from "../../data/home-content";
-import PillButton from "./pill-button";
+import PillButton from "../../components/ui/pill-button";
 import ServiceMedia from "./service-media";
-import { usePosters, useProjects } from "./use-home-data";
+import { usePosters, useProjects } from "../../data/use-site-data";
 
 /**
  * A split screen: the list of services stays in place while one large card for

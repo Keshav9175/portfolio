@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../firebase";
-import { Arrow } from "../home-layout/pill-button";
+import { db } from "../firebase";
+import { Arrow } from "../components/ui/pill-button";
 
 const typeOf = (project) => {
   const tag = project.tag?.trim().toLowerCase();
@@ -56,7 +56,7 @@ function Message({ title, text }) {
 }
 
 /** A project's case study page, in the same style as the rest of the site. */
-export default function SingleProject() {
+export default function CaseStudy() {
   const { id } = useParams();
   const { status, projects } = useProjectList();
 

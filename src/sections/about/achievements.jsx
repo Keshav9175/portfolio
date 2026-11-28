@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { services } from "../../data/home-content";
-import { useClients, useGameIcons, useProjects } from "../home-layout/use-home-data";
+import { useClients, useGameIcons, useProjects } from "../../data/use-site-data";
 import { TOOLS } from "./tools";
 
 /** Picks a gaming icon by its file name, so the list order does not matter. */

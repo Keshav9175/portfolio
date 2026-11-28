@@ -1,6 +1,6 @@
 import { aboutPage, person } from "../../data/home-content";
-import LocalTime from "../home-layout/local-time";
-import PillButton from "../home-layout/pill-button";
+import LocalTime from "../../components/ui/local-time";
+import PillButton from "../../components/ui/pill-button";
 
 /** The illustration beside the introduction. */
 export default function PlayerCard() {

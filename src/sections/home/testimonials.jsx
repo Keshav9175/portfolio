@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge, Flap, Pocket, WaxSeal } from "./envelope";
-import PillButton from "./pill-button";
-import { useTestimonials } from "./use-home-data";
+import PillButton from "../../components/ui/pill-button";
+import { useTestimonials } from "../../data/use-site-data";
 
 // Natural paper stocks, each with its own sealing wax.
 const LOOKS = [

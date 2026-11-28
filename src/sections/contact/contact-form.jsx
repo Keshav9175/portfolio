@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { person, services, socialLinks, web3formsKey } from "../../data/home-content";
-import CopyEmail from "../home-layout/copy-email";
-import LocalTime from "../home-layout/local-time";
-import { Arrow } from "../home-layout/pill-button";
+import CopyEmail from "../../components/ui/copy-email";
+import LocalTime from "../../components/ui/local-time";
+import { Arrow } from "../../components/ui/pill-button";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ENDPOINT = "https://api.web3forms.com/submit";

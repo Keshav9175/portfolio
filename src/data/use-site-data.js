@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { collection, doc, getDoc, getDocs, orderBy, query } from "firebase/firestore";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { db } from "../../firebase";
-import { clients as builtInClients, person, testimonials as builtInTestimonials } from "../../data/home-content";
+import { db } from "../firebase";
+import { clients as builtInClients, person, testimonials as builtInTestimonials } from "./home-content";
 
 /** Loads one piece of Firebase data. A failed request leaves the fallback in place. */
 function useRemote(load, fallback) {

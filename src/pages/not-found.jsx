@@ -1,4 +1,4 @@
-import PillButton from "../components/home-layout/pill-button";
+import PillButton from "../components/ui/pill-button";
 
 /** Shown for any address the site doesn't have. */
 export default function NotFound() {

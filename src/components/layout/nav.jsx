@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { navLinks } from "../../data/home-content";
-import PillButton from "./pill-button";
+import PillButton from "../ui/pill-button";
 
 /** Floating navigation. Hides while scrolling down, returns on scroll up. */
 export default function HomeNav() {

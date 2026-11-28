@@ -1,5 +1,5 @@
 /* Work, About and Connect pages. They share the variables and font set on .hl-page
-   in home-layout.css. */
+   in home.css. */
 @keyframes hl-up { from { opacity: 0; translate: 0 60px; } }
 @keyframes hl-vinyl { to { rotate: 360deg; } }
 @keyframes hl-blink { 50% { opacity: 0; } }

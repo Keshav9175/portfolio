@@ -2,8 +2,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { stockArt } from "../../data/home-content";
 import Lightbox from "./lightbox";
-import useScrollProgress from "./use-scroll-progress";
-import { useLensPhotos } from "./use-home-data";
+import useScrollProgress from "../../hooks/use-scroll-progress";
+import { useLensPhotos } from "../../data/use-site-data";
 
 // Used until photos are uploaded in the admin panel: images in
 // public/images/gallery, or else stock pictures.

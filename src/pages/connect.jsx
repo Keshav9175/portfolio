@@ -1,6 +1,6 @@
 import React from "react";
-import ContactForm from "../components/connect-layout/contact-form";
-import HireMe from "../components/connect-layout/hire-me";
+import ContactForm from "../sections/contact/contact-form";
+import HireMe from "../sections/contact/hire-me";
 
 export default function Connect() {
   return (

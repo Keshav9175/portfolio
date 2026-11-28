@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
-import { Arrow } from "../home-layout/pill-button";
-import { useProjects } from "../home-layout/use-home-data";
+import { Arrow } from "../../components/ui/pill-button";
+import { useProjects } from "../../data/use-site-data";
 
 /* The Work page as a project index, in the spirit of the list-and-preview work
    pages on Awwwards portfolios: filter by type, switch between a list and a

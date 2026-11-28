@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Arrow } from "./pill-button";
-import { useProjects } from "./use-home-data";
+import { Arrow } from "../../components/ui/pill-button";
+import { useProjects } from "../../data/use-site-data";
 
 const THEMES = [
   { bg: "#0a37ff", ink: "#ffffff" },

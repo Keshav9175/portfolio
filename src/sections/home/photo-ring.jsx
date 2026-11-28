@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import PillButton from "./pill-button";
-import { usePosters } from "./use-home-data";
+import PillButton from "../../components/ui/pill-button";
+import { usePosters } from "../../data/use-site-data";
 
 /** Posters on a tilted ring: large and sharp in front, small and blurred behind. */
 export default function PhotoRing() {

@@ -1,16 +1,16 @@
 import React from 'react'
-import HeroTwo from '../components/home-ui/hero-two'
-import Projects from '../components/home-layout/projects'
-import About from '../components/home-layout/about'
-import Services from '../components/home-layout/services'
-import PhotoRing from '../components/home-layout/photo-ring'
-import Gallery from '../components/home-layout/gallery'
-import Testimonials from '../components/home-layout/testimonials'
+import Hero from '../sections/home/hero'
+import Projects from '../sections/home/projects'
+import About from '../sections/home/about'
+import Services from '../sections/home/services'
+import PhotoRing from '../sections/home/photo-ring'
+import Gallery from '../sections/home/gallery'
+import Testimonials from '../sections/home/testimonials'
 
 export default function Home() {
   return (
     <div className="hl-page">
-      <HeroTwo />
+      <Hero />
       <Projects />
       <About />
       <Services />

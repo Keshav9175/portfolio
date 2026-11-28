@@ -1,5 +1,5 @@
 import React from "react";
-import AboutStory from "../components/about-layout/about-story";
+import AboutStory from "../sections/about/about-story";
 
 export default function About() {
   return (

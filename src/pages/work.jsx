@@ -1,7 +1,7 @@
 import React from "react";
-import WorkIndex from "../components/work-layout/work-index";
+import WorkIndex from "../sections/work/work-index";
 
-export default function Project() {
+export default function Work() {
   return (
     <div className="hl-page">
       <WorkIndex />
