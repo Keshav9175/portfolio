@@ -301,11 +301,15 @@
 .hl-hire__facts dd { font-weight: 700; text-align: right; }
 .hl-hire__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
 .hl-hire__mail { display: inline-flex; align-items: center; height: 56px; padding-inline: 26px; }
-/* The resume card: straight, no shadow. */
-.hl-hire__paper { justify-self: center; width: min(100%, 400px); }
-.hl-hire__sheet { position: relative; display: flex; flex-direction: column; gap: 14px; aspect-ratio: 1 / 1.3; padding: 9% 9% 0; border: 1px solid #0000001a; border-radius: 14px; background: #fff; }
+/* The resume is a white page, so it sits straight on a grey dotted desk (the
+   Tools stage's surface, the form card's grey) with a soft shadow, and runs off
+   the desk's bottom edge. It lifts a little on hover, and when the View resume
+   button is hovered. */
+.hl-hire__paper { display: block; justify-self: end; width: min(100%, 540px); aspect-ratio: 1 / 1.08; overflow: hidden; padding: 11% 11% 0; border-radius: 28px; background-color: #f4f4f2; background-image: radial-gradient(#0000001f 1.2px, transparent 1.4px); background-size: 22px 22px; }
+.hl-hire__sheet { position: relative; display: flex; flex-direction: column; gap: 14px; aspect-ratio: 1 / 1.3; padding: 9% 9% 0; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #0000000d, 0 2px 4px #0000000d, 0 24px 48px -20px #0000004d; transition: translate .5s cubic-bezier(.2, .9, .2, 1), box-shadow .5s cubic-bezier(.2, .9, .2, 1); }
+.hl-hire__paper:hover .hl-hire__sheet, .hl-hire__card:has(.hl-send:hover) .hl-hire__sheet { translate: 0 -10px; box-shadow: 0 0 0 1px #0000000d, 0 2px 4px #0000000d, 0 34px 60px -20px #00000059; }
 .hl-hire__sheet.is-real { display: block; aspect-ratio: auto; padding: 0; }
-.hl-hire__page { display: block; width: 100%; height: auto; border-radius: 13px; }
+.hl-hire__page { display: block; width: 100%; height: auto; border-radius: 10px; }
 .hl-hire__top { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding-bottom: 18px; border-bottom: 1.5px solid #111; }
 .hl-hire__top img { width: 62px; height: 62px; flex: none; padding: 7px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 45%, #fff); object-fit: contain; }
 .hl-hire__top b { display: block; font-size: clamp(18px, 1.7vw, 24px); font-weight: 900; line-height: 1; text-transform: uppercase; }
@@ -317,7 +321,11 @@
 @media (max-width: 900px) {
   .hl-contact__grid, .hl-hire__card { grid-template-columns: minmax(0, 1fr); }
   .hl-contact__row { grid-template-columns: minmax(0, 1fr); }
-  .hl-hire__paper { width: min(100%, 320px); }
+  .hl-hire__paper { justify-self: start; width: min(100%, 480px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-hire__sheet { transition: none; }
 }
 
 @media (max-width: 1200px) {
