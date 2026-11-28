@@ -1,16 +1,30 @@
 {
     "routes": [
         {
-            "src": "/images/(.*)",
+            "src": "/(.*)",
             "headers": {
-                "Cache-Control": "public, max-age=31536000, immutable"
-            }
+                "Content-Security-Policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://picsum.photos https://fastly.picsum.photos https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; media-src 'self' https://firebasestorage.googleapis.com; connect-src 'self' https://firestore.googleapis.com https://firebasestorage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://firebase.googleapis.com https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://firebasestorage.googleapis.com https://portfolio-keshav-93f5b.firebaseapp.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "strict-origin-when-cross-origin",
+                "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+                "Strict-Transport-Security": "max-age=63072000; includeSubDomains"
+            },
+            "continue": true
         },
         {
-            "src": "/fonts/(.*)",
+            "src": "/assets/(.*)",
             "headers": {
                 "Cache-Control": "public, max-age=31536000, immutable"
-            }
+            },
+            "continue": true
+        },
+        {
+            "src": "/(images|fonts)/(.*)",
+            "headers": {
+                "Cache-Control": "public, max-age=31536000, immutable"
+            },
+            "continue": true
         },
         {
             "handle": "filesystem"
