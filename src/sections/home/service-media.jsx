@@ -21,7 +21,7 @@ export default function ServiceMedia({ media, projects, posters }) {
     <div className={`hl-media hl-media--${pictures.length > 1 ? "split" : "single"}`}>
       {pictures.map((picture) => (
         <figure key={picture.src}>
-          <img src={picture.src} alt={picture.label ?? ""} style={picture.tint ? { filter: picture.tint } : undefined} />
+          <img loading="lazy" decoding="async" src={picture.src} alt={picture.label ?? ""} style={picture.tint ? { filter: picture.tint } : undefined} />
           {picture.label && <figcaption>{picture.label}</figcaption>}
         </figure>
       ))}

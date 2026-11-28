@@ -21,7 +21,7 @@ function Coop() {
       <ul className="hl-coop__grid">
         {clients.map((client) => (
           <li key={client.name}>
-            <img src={client.logo} alt={client.name} />
+            <img loading="lazy" decoding="async" src={client.logo} alt={client.name} />
             <span className="hl-coop__name">{client.name}</span>
           </li>
         ))}

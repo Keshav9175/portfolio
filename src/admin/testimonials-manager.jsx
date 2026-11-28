@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc, writeBatch } from "firebase/firestore";
 import { FiArrowLeft, FiDownload, FiMessageSquare } from "react-icons/fi";
-import { db } from "../firebase";
+import { db } from "./db";
 import { testimonials as builtIn } from "../data/home-content";
 import { sectionFor } from "./sections";
 import { Button, ConfirmDelete, EmptyState, Field, MoveButtons, Notice, PageHeader, PillAction, Skeleton, inputClass } from "./ui";

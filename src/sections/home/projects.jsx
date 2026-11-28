@@ -109,7 +109,7 @@ export default function Projects() {
                 aria-label={`Open ${project.title}`}
               >
                 <span className="hl-slide__card">
-                  <img src={project.thumbnail} alt="" />
+                  <img loading="lazy" decoding="async" src={project.thumbnail} alt="" />
                 </span>
               </Link>
               <div className="hl-slide__info hl-wrap">

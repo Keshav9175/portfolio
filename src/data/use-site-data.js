@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { collection, doc, getDoc, getDocs, orderBy, query } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, orderBy, query } from "firebase/firestore/lite";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { db } from "../firebase";
+import { db } from "./db";
 import { clients as builtInClients, person, testimonials as builtInTestimonials } from "./home-content";
 
 /** Loads one piece of Firebase data. A failed request leaves the fallback in place. */

@@ -60,7 +60,7 @@ export function Badge({ id }) {
           </textPath>
         </text>
       </svg>
-      <img src="/images/avatar.webp" alt="" />
+      <img loading="lazy" decoding="async" src="/images/avatar.webp" alt="" />
     </span>
   );
 }

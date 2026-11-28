@@ -63,7 +63,7 @@ export default function Gallery() {
               aria-label={art.caption ? `Open ${art.caption}` : `Open photo ${i + 1}`}
               key={i}
             >
-              <img src={art.src} alt="" draggable={false} />
+              <img loading="lazy" decoding="async" src={art.src} alt="" draggable={false} />
               <span>{art.caption}</span>
             </button>
           ))}

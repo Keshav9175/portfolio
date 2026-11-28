@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { FiImage } from "react-icons/fi";
-import { db } from "../firebase";
+import { db } from "./db";
 import { deleteUploadedFile, uploadImage } from "./admin-firebase";
 import { ImageGrid, UploadBar } from "./image-grid";
 import { sectionFor } from "./sections";

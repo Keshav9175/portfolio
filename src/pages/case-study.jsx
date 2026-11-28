@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebase";
+import { collection, getDocs } from "firebase/firestore/lite";
+import { db } from "../data/db";
 import { Arrow } from "../components/ui/pill-button";
 
 const typeOf = (project) => {
@@ -97,7 +97,7 @@ export default function CaseStudy() {
 
         {project.thumbnail && (
           <div className="hl-case__hero hl-wrap">
-            <img src={project.thumbnail} alt={`${project.title} preview`} />
+            <img src={project.thumbnail} alt={`${project.title} preview`} fetchPriority="high" />
           </div>
         )}
 

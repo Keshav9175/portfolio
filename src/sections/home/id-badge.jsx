@@ -89,7 +89,7 @@ export default function IdBadge() {
       <svg aria-hidden="true"><path ref={strap} /></svg>
       <div className="hl-badge__card" ref={card} style={{ top: REST_TOP }}>
         <span className="hl-badge__clip" />
-        <img src="/images/avtar img.png" alt={`Illustration of ${person.firstName}`} draggable={false} />
+        <img loading="lazy" decoding="async" src="/images/avtar img.png" alt={`Illustration of ${person.firstName}`} draggable={false} />
         <p className="hl-badge__name">{person.firstName}<br />{person.lastName}</p>
         <p className="hl-badge__role">UI/UX Designer</p>
         <span className="hl-badge__bars" aria-hidden="true" />

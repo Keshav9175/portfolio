@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc, writeBatch } from "firebase/firestore";
 import { FiBriefcase, FiDownload, FiRefreshCw } from "react-icons/fi";
-import { db } from "../firebase";
+import { db } from "./db";
 import { clients as builtIn } from "../data/home-content";
 import { deleteUploadedFile, uploadImage } from "./admin-firebase";
 import { sectionFor } from "./sections";

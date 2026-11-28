@@ -65,7 +65,7 @@ export default function Achievements() {
           return (
             <li style={{ background: item.color, color: item.ink }} key={item.label}>
               <span className="hl-ach__badge">Unlocked</span>
-              {src && <img src={src} alt="" />}
+              {src && <img loading="lazy" decoding="async" src={src} alt="" />}
               <p className={item.text ? "hl-ach__value hl-ach__value--text" : "hl-ach__value"}>{item.text ?? (item.value > 0 ? <Count to={item.value} /> : <b>—</b>)}</p>
               <p className="hl-ach__label">{item.label}</p>
               <p className="hl-ach__note">{item.note}</p>

@@ -107,7 +107,7 @@ export default function About() {
 
           {shot && (
             <Draggable className="hl-snap" style={{ left: "79%", top: "69%" }} tilt={7} order={order}>
-              <img src={shot.thumbnail} alt="" draggable={false} />
+              <img loading="lazy" decoding="async" src={shot.thumbnail} alt="" draggable={false} />
               <p>{shot.title}</p>
             </Draggable>
           )}
@@ -123,7 +123,7 @@ export default function About() {
             const [left, top, tilt] = STICKERS[(i + 1) % STICKERS.length];
             return (
               <Draggable className="hl-sticker" style={{ left: `${left}%`, top: `${top}%` }} tilt={tilt} order={order} key={url}>
-                <img src={url} alt="" draggable={false} />
+                <img loading="lazy" decoding="async" src={url} alt="" draggable={false} />
               </Draggable>
             );
           })}

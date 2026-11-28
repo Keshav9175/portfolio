@@ -1,7 +1,7 @@
 // Data and toast hooks for the admin panel. Kept apart from ui.jsx so that file only exports components.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, writeBatch } from "firebase/firestore";
-import { db } from "../firebase";
+import { db } from "./db";
 
 export const ToastContext = createContext(() => {});
 /** Returns toast(text, tone): tone is "success" (default) or "error". */

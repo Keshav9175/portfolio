@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { FiArrowLeft, FiExternalLink, FiFolder, FiX } from "react-icons/fi";
-import { db } from "../firebase";
+import { db } from "./db";
 import { deleteUploadedFile, uploadImage } from "./admin-firebase";
 import { folderFor } from "./paths";
 import { sectionFor } from "./sections";
