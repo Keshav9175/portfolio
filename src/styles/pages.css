@@ -80,16 +80,16 @@
 }
 
 /* ---------- Error screens ----------
-   Read top to bottom in order of weight: the code with its emoji (the hero),
-   a headline clearly smaller than it, a short note, then one solid action and
-   one outline action. */
+   Read top to bottom: the message leads (largest text, second line in the
+   accent colour), then a short note, then the code with its emoji as the
+   illustration, then one solid action and one outline action. */
 .hl-error { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 86vh; padding-block: 130px 80px; text-align: center; }
-.hl-error__art { display: flex; align-items: center; font-size: clamp(130px, 17vw, 260px); font-weight: 900; line-height: .82; letter-spacing: -.06em; user-select: none; animation: hl-up .9s cubic-bezier(.2, .9, .2, 1) backwards; }
-.hl-error__art img { width: auto; height: .92em; margin-inline: -.02em; animation: hl-float 3.4s ease-in-out infinite; }
-.hl-error h1, .hl-error h2 { display: flex; flex-direction: column; margin-top: 40px; font-size: clamp(28px, 2.8vw, 44px); font-weight: 900; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; animation: hl-up .9s .08s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-error h1, .hl-error h2 { display: flex; flex-direction: column; font-size: clamp(36px, 3.8vw, 62px); font-weight: 900; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; animation: hl-up .9s cubic-bezier(.2, .9, .2, 1) backwards; }
 .hl-error__accent { color: var(--primary); }
-.hl-error__text { max-width: 420px; margin-top: 14px; color: var(--muted); font-size: 17px; line-height: 1.55; text-wrap: balance; }
-.hl-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; animation: hl-up .9s .16s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-error__text { max-width: 440px; margin-top: 16px; color: var(--muted); font-size: 18px; line-height: 1.55; text-wrap: balance; animation: hl-up .9s .06s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-error__art { display: flex; align-items: center; margin-top: 40px; font-size: clamp(110px, 13vw, 200px); font-weight: 900; line-height: .82; letter-spacing: -.06em; user-select: none; animation: hl-up .9s .12s cubic-bezier(.2, .9, .2, 1) backwards; }
+.hl-error__art img { width: auto; height: .92em; margin-inline: -.02em; animation: hl-float 3.4s ease-in-out infinite; }
+.hl-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; animation: hl-up .9s .18s cubic-bezier(.2, .9, .2, 1) backwards; }
 
 /* ---------- Project page: a case study ---------- */
 .hl-case { padding-bottom: 120px; }
