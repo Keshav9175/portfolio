@@ -47,7 +47,7 @@ export const aboutPage = {
 // Earlier versions (AboutStory, AboutIntro) are kept in ../about-intro-video/out; the first
 // video is still in Firebase at project-images/video/aboutvideo.mp4.
 export const aboutVideo = "/videos/about-flow.mp4";
-// A frame from 0:35 (the striped heart, "made with care"), shown before the video plays.
+// A frame from 0:37 (the striped heart, "made with care"), shown before the video plays.
 export const aboutVideoPoster = "/videos/about-flow-poster.webp";
 
 // The crystal head emoji that trail the cursor at the top of the About page.
