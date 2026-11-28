@@ -1,12 +1,12 @@
-import React from 'react'
-import ContactPage from '../components/connect-ui/contact-page'
-import ConnectHero from "../components/connect-ui/connect-hero";
+import React from "react";
+import ContactForm from "../components/connect-layout/contact-form";
+import HireMe from "../components/connect-layout/hire-me";
 
 export default function Connect() {
   return (
-    <>
-      <ConnectHero />
-      <ContactPage />
-    </>
-  )
+    <div className="hl-page">
+      <HireMe />
+      <ContactForm />
+    </div>
+  );
 }

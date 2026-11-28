@@ -1,0 +1,79 @@
+/* Opening loader. Sizes use --u, one unit of the logo's 227 x 31 viewBox. */
+.kd-loader {
+  --u: min(0.36vw, 3.6px);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.kd-loader__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+
+.kd-loader__lockup {
+  position: relative;
+  width: calc(227 * var(--u));
+  height: calc(31 * var(--u));
+}
+
+.kd-loader__mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The wordmark's slot: words roll through it and CREATIVE lands in it. */
+.kd-loader__slot {
+  position: absolute;
+  left: calc(50 * var(--u));
+  top: 0;
+  width: calc(177 * var(--u));
+  height: calc(31 * var(--u));
+  overflow: hidden;
+}
+
+/* Extra-bold italic caps sized so their cap height and baseline match the wordmark
+   (TWKEverett cap height is 0.76em; wordmark caps run from y 2.4 to 27.65). */
+.kd-loader__word {
+  position: absolute;
+  left: 0;
+  top: calc(-2.08 * var(--u));
+  font-family: "TWKEverett", system-ui, sans-serif;
+  font-size: calc(33.2 * var(--u));
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #111;
+}
+
+.kd-loader__wordmark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kd-loader__curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Wider and taller than the screen so the slanted edges never show a gap. */
+.kd-loader__panel {
+  position: absolute;
+  top: -10%;
+  left: -30vw;
+  width: 160vw;
+  height: 120%;
+  will-change: transform;
+}

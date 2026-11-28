@@ -12,7 +12,7 @@ const firebaseConfig = {
     measurementId: "G-546T35K75B",
 };
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 
 // ✅ Analytics (keep it)
 export const analytics = getAnalytics(app);

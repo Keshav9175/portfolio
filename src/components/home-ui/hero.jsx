@@ -99,7 +99,7 @@ export default function Hero() {
           className="relative rounded-full bg-white w-20 h-20 flex items-center justify-center shadow-md"
           style={{ boxShadow: "0 6px 20px rgba(0,0,0,0.12)" }}
         >
-          <img src="/images/avatar.png" alt="avatar" className="w-16 h-16 rounded-full object-cover" />
+          <img src="/images/avatar.webp" alt="avatar" className="w-16 h-16 rounded-full object-cover" />
         </div>
 
         <div className="hidden md:flex flex-col text-xs text-[#2b2a29] tracking-wide">

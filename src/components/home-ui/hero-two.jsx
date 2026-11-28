@@ -54,10 +54,11 @@ export default function HeroTwo() {
     }, []);
 
     return (
-        <section className="bg-[#FAF4EC] relative w-full h-[87vh] overflow-hidden cursor-none flex items-center justify-center">
+        <section className="bg-white relative mt-[96px] w-full h-[calc(100vh-96px)] overflow-hidden cursor-none flex items-center justify-center">
             {/* FRONT SVG */}
             <img
-                src="https://firebasestorage.googleapis.com/v0/b/portfolio-keshav-93f5b.firebasestorage.app/o/project-images%2FOther%20Images%2FTop%20(1).svg?alt=media&token=670c288c-3858-4797-ac75-c19af9d6ac5b"
+                src="/images/hero/front.webp"
+                fetchPriority="high"
                 alt="Front"
                 className="
                 absolute
@@ -75,7 +76,8 @@ export default function HeroTwo() {
 
             {/* BACK SVG (LIQUID REVEAL) */}
             <img
-                src="https://firebasestorage.googleapis.com/v0/b/portfolio-keshav-93f5b.firebasestorage.app/o/project-images%2FOther%20Images%2FBottom.svg?alt=media&token=a98b8014-f693-40ee-8d5b-55b6ce3e5df8"
+                src="/images/hero/back.webp"
+                fetchPriority="high"
                 alt="Back"
                 className="
                     absolute
@@ -143,7 +145,7 @@ export default function HeroTwo() {
             </svg>
 
             {/* ================= ROTATING BADGE (BOTTOM LEFT) ================= */}
-            <div className="absolute bottom-[28px] left-[28px] z-[30] pointer-events-none">
+            <div className="absolute bottom-[28px] left-[var(--gutter)] z-[30] pointer-events-none">
                 <div className="relative w-[140px] h-[140px] flex items-center justify-center">
 
                     {/* Rotating Circular Text */}
@@ -178,7 +180,7 @@ export default function HeroTwo() {
 
                     {/* Center PNG */}
                     <img
-                        src="/images/avatar.png"
+                        src="/images/avatar.webp"
                         alt="badge"
                         className="w-[64px] h-[64px] object-contain z-[2]"
                     />

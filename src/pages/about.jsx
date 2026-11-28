@@ -1,18 +1,10 @@
-import React from 'react'
-import Header from '../components/header'
-import Footer from '../components/footer'
-import AboutPage from '../components/about-ui/about-page'
-import Clients from "../components/clients";
-import AboutHero from "../components/about-ui/about-hero";
-import Testimonial from "../components/home-ui/testimonial";
+import React from "react";
+import AboutStory from "../components/about-layout/about-story";
 
 export default function About() {
   return (
-    <>
-      <AboutHero />
-      <AboutPage />
-      <Clients />
-      <Testimonial />
-    </>
-  )
+    <div className="hl-page">
+      <AboutStory />
+    </div>
+  );
 }

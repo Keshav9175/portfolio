@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import React, { Suspense, lazy, useCallback, useState } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Loader from "./components/loader";
 import DesktopOnly from "./components/desktop-only"; // ✅ ONLY ADDITION
 
@@ -11,28 +11,52 @@ const Connect = lazy(() => import("./pages/connect"));
 const SingleProject = lazy(() =>
   import("./components/projects/single-project")
 );
+// Admin pages load separately, so visitors never download them.
+const Login = lazy(() => import("./admin/login"));
+const AdminPanel = lazy(() => import("./admin/admin-panel"));
 
 // Immediate components
 import Header from "./components/header";
 import Footer from "./components/footer";
+import HomeNav from "./components/home-layout/nav";
+import HomeFooter from "./components/home-layout/footer";
 import ScrollToTop from "./scroll-to-top";
 
 export default function App() {
+  const { pathname } = useLocation();
+  // `loading` keeps the loader mounted; `revealed` shows the page once the loader's
+  // colour panels cover the screen, so the page is already there when they peel away.
   const [loading, setLoading] = useState(true);
+  const [revealed, setRevealed] = useState(false);
+  const reveal = useCallback(() => setRevealed(true), []);
+  const done = useCallback(() => setLoading(false), []);
+
+  // The admin pages skip the portfolio's loader, nav, footer and desktop-only notice.
+  if (pathname === "/login" || pathname.startsWith("/admin")) {
+    return (
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin/*" element={<AdminPanel />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  // Redesigned pages share the floating nav and the new footer.
+  const isNewDesign = ["/", "/project", "/about", "/connect"].includes(pathname) || pathname.startsWith("/single-project/");
 
   return (
     <>
-      {/* LOADER — UNTOUCHED */}
-      {loading && <Loader onComplete={() => setLoading(false)} />}
+      {loading && <Loader onReveal={reveal} onComplete={done} />}
 
       {/* ⬇️ ONLY THIS IS NEW */}
       <DesktopOnly>
         <div
-          className={`min-h-screen flex flex-col bg-black text-white transition-opacity duration-500 ${loading ? "opacity-0" : "opacity-100"
-            }`}
+          className={`min-h-screen flex flex-col ${isNewDesign ? "bg-white text-black" : "bg-black text-white"} ${revealed ? "opacity-100" : "opacity-0"}`}
         >
           <ScrollToTop />
-          <Header />
+          {isNewDesign ? <HomeNav /> : <Header />}
 
           <main className="flex-1">
             <Suspense fallback={null}>
@@ -49,7 +73,7 @@ export default function App() {
             </Suspense>
           </main>
 
-          <Footer />
+          {isNewDesign ? <HomeFooter /> : <Footer />}
         </div>
       </DesktopOnly>
     </>
