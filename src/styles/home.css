@@ -176,6 +176,13 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-lens--wall .hl-shot:hover span, .hl-shot:focus-visible span { opacity: 1; translate: 0 0; }
 .hl-lens__title { position: absolute; inset: 0; display: grid; place-content: center; color: #fff; font-size: clamp(70px, 12vw, 210px); font-weight: 900; line-height: .88; letter-spacing: -.045em; text-align: center; text-transform: uppercase; text-shadow: 0 8px 40px #00000073; opacity: calc(1 - var(--out, 0) * 1.8); scale: calc(1 - var(--out, 0) * .25); pointer-events: none; }
 .hl-lens__hint { position: absolute; left: 50%; bottom: 30px; translate: -50% 0; padding: 9px 20px; border-radius: 999px; background: #000000a6; color: #fff; font-size: 14px; white-space: nowrap; opacity: calc(1 - var(--out, 0) * 3); pointer-events: none; }
+/* Phones and upright tablets: six portrait frames, 3 across and 2 down, centred on the screen.
+   The class comes from the same PHONE query the script uses, so the two always agree. */
+.hl-lens--phone .hl-lens__stage { display: grid; align-content: center; }
+.hl-lens--phone .hl-lens__wall { position: relative; inset: auto; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); aspect-ratio: 1; }
+.hl-lens--phone .hl-lens__title { font-size: clamp(56px, 17vw, 130px); }
+/* No hover on touch screens: show each caption once the wall has settled. */
+.hl-lens--phone.hl-lens--wall .hl-shot span { left: 8px; bottom: 8px; max-width: calc(100% - 16px); overflow: hidden; padding: 4px 10px; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; opacity: 1; translate: 0 0; }
 
 /* Enlarged picture */
 .hl-lightbox { margin: auto; padding: 0; border: 0; background: transparent; text-align: center; }
