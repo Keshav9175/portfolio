@@ -1,4 +1,5 @@
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { FiExternalLink, FiGrid, FiLogOut } from "react-icons/fi";
 import { auth } from "./admin-firebase";
@@ -48,14 +49,22 @@ function SideNav() {
 }
 
 function TopNav() {
+  const nav = useRef(null);
+  const { pathname } = useLocation();
+  // The bar scrolls sideways on phones: bring the open section's pill into view.
+  useEffect(() => {
+    const bar = nav.current;
+    const active = bar?.querySelector('[aria-current="page"]');
+    if (active) bar.scrollTo({ left: active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2, behavior: "smooth" });
+  }, [pathname]);
   return (
-    <nav aria-label="Admin sections" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3">
+    <nav ref={nav} aria-label="Admin sections" className="-mx-4 flex scroll-px-4 gap-2 overflow-x-auto px-4 pb-3">
       {NAV.map(({ path, label }) => (
         <NavLink
           key={label}
           to={`/admin/${path}`}
           end={path === ""}
-          className={({ isActive }) => `flex flex-none items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${isActive ? "border-white bg-white font-medium text-[var(--ink)]" : "border-white/20 text-white/80"}`}
+          className={({ isActive }) => `flex h-11 flex-none items-center gap-2 rounded-full border px-4 text-sm transition-colors ${isActive ? "border-white bg-white font-medium text-[var(--ink)]" : "border-white/20 text-white/80"}`}
         >
           {label}
         </NavLink>
@@ -68,7 +77,7 @@ function Checking() {
   return (
     <div className="adm flex min-h-screen">
       <div className="hidden w-[264px] bg-[var(--ink)] md:block" />
-      <div className="flex-1 p-10" role="status" aria-label="Checking access">
+      <div className="flex-1 p-4 md:p-10" role="status" aria-label="Checking access">
         <Skeleton className="mb-4 h-10 w-64" />
         <Skeleton className="mb-10 h-5 w-96 max-w-full" />
         <Skeleton className="h-72 w-full rounded-[32px]" />
@@ -103,12 +112,12 @@ export default function AdminPanel() {
           </div>
         </aside>
 
-        <header className="adm-dark sticky top-0 z-30 bg-[var(--ink)] px-4 pt-3 text-white md:hidden">
-          <div className="mb-3 flex items-center justify-between">
+        <header className="adm-dark sticky top-0 z-30 bg-[var(--ink)] px-4 pt-[max(12px,env(safe-area-inset-top))] text-white md:hidden">
+          <div className="mb-2 flex items-center justify-between">
             <Logo />
             <div className="flex gap-1">
-              <a href="/" target="_blank" rel="noreferrer" className="grid h-10 w-10 place-items-center rounded-full text-white/80 hover:bg-white/10" aria-label="View live site"><FiExternalLink aria-hidden="true" /></a>
-              <button type="button" onClick={leave} className="grid h-10 w-10 place-items-center rounded-full text-white/80 hover:bg-white/10" aria-label="Sign out"><FiLogOut aria-hidden="true" /></button>
+              <a href="/" target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full text-white/80 hover:bg-white/10" aria-label="View live site"><FiExternalLink aria-hidden="true" /></a>
+              <button type="button" onClick={leave} className="grid h-11 w-11 place-items-center rounded-full text-white/80 hover:bg-white/10" aria-label="Sign out"><FiLogOut aria-hidden="true" /></button>
             </div>
           </div>
           <TopNav />

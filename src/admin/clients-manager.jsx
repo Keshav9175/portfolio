@@ -43,7 +43,7 @@ function AddClient({ nextOrder, onAdded }) {
         <Field label="Client name" hint="Read out by screen readers in place of the logo">
           <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
         </Field>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <PillAction type="submit" label={progress ? "Adding…" : "Add client"} disabled={!!progress} />
           {progress && <Progress value={progress.value} label={progress.label} />}
         </div>
@@ -135,25 +135,25 @@ export default function ClientsManager() {
 
       {!loading && <AddClient nextOrder={nextOrder} onAdded={reload} />}
 
-      <ol className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+      <ol className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4">
         {items.map((client, i) => (
-          <li key={client.id} className="group overflow-hidden rounded-[22px] bg-white">
-            <div className="relative grid aspect-[2/1] place-items-center bg-[var(--canvas)] p-6">
+          <li key={client.id} className="group min-w-0 overflow-hidden rounded-[22px] bg-white">
+            <div className="relative grid aspect-[2/1] place-items-center bg-[var(--canvas)] p-4 md:p-6">
               <img src={client.logo} alt={client.name} className="max-h-full max-w-full object-contain" loading="lazy" />
-              <Dropzone onFiles={([f]) => replace(client, f)} disabled={busy === client.id} className="absolute top-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-white opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
+              <Dropzone onFiles={([f]) => replace(client, f)} disabled={busy === client.id} className="absolute top-2 right-2 grid h-11 w-11 place-items-center rounded-full bg-white opacity-100 transition md:h-8 md:w-8 [@media(hover:hover)]:md:opacity-0 [@media(hover:hover)]:md:group-hover:opacity-100 [@media(hover:hover)]:md:focus-within:opacity-100">
                 <FiRefreshCw className={`h-4 w-4 ${busy === client.id ? "animate-spin" : ""}`} aria-hidden="true" />
                 <span className="sr-only">Replace {client.name}'s logo</span>
               </Dropzone>
             </div>
             <div className="grid gap-2 p-3">
               <input
-                className="w-full rounded-xl border border-transparent px-2 py-1.5 font-medium outline-none hover:border-[var(--line)] focus:border-[var(--blue)]"
+                className="w-full rounded-xl border border-transparent px-2 py-1.5 text-base font-medium outline-none hover:border-[var(--line)] focus:border-[var(--blue)]"
                 defaultValue={client.name}
                 onBlur={(e) => rename(client, e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
                 aria-label={`Name of client ${i + 1}`}
               />
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <MoveButtons across index={i} count={items.length} onMove={move} label={client.name} />
                 <ConfirmDelete compact what={client.name} onConfirm={() => remove(client)} />
               </div>

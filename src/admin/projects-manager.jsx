@@ -175,7 +175,7 @@ function ProjectForm({ projects, nextOrder, onSaved, onDelete }) {
 
   return (
     <form onSubmit={save} noValidate>
-      <Link to="/admin/projects" className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-black">
+      <Link to="/admin/projects" className="mb-2 inline-flex items-center gap-2 py-3 text-sm font-medium text-[var(--muted)] hover:text-black">
         <FiArrowLeft aria-hidden="true" /> All projects
       </Link>
       <PageHeader title={project ? project.title || "Untitled project" : "New project"} description={project ? "Changes go live on the site as soon as you save." : "Fill in the details, add a cover image and publish."}>
@@ -249,8 +249,15 @@ function ProjectForm({ projects, nextOrder, onSaved, onDelete }) {
             <PillAction type="submit" label={progress ? "Saving…" : project ? "Save changes" : "Publish project"} disabled={!!progress} />
             <Button variant="ghost" to="/admin/projects">Cancel</Button>
             {progress && <Progress value={progress.value} label={progress.label} />}
-            {project && !progress && <span className="ml-auto"><ConfirmDelete what={project.title} onConfirm={async () => { await onDelete(project); navigate("/admin/projects"); }} /></span>}
+            {project && !progress && <span className="ml-auto hidden md:inline-flex"><ConfirmDelete what={project.title} onConfirm={async () => { await onDelete(project); navigate("/admin/projects"); }} /></span>}
           </div>
+          {/* Phones: Delete sits below the save bar, so the bar stays one line and Delete is away from Save. */}
+          {project && !progress && (
+            <div className="flex items-center justify-between gap-3 rounded-[28px] bg-white p-4 pl-5 md:hidden">
+              <span className="text-sm text-[var(--muted)]">Remove this project from the site</span>
+              <ConfirmDelete what={project.title} onConfirm={async () => { await onDelete(project); navigate("/admin/projects"); }} />
+            </div>
+          )}
         </div>
 
         <aside className="hidden lg:block">
@@ -283,9 +290,9 @@ function ProjectList({ list, onDelete }) {
         {items.map((project, i) => {
           const color = THEMES[i % THEMES.length];
           return (
-            <li key={project.id} className="flex items-center gap-3 rounded-[24px] bg-white p-3 pr-4 md:gap-5">
+            <li key={project.id} className="flex min-w-0 items-center gap-3 rounded-[24px] bg-white p-3 pr-4 md:gap-5">
               <MoveButtons index={i} count={items.length} onMove={move} label={project.title} />
-              <Link to={project.id} className="relative block h-[88px] w-[120px] flex-none overflow-hidden rounded-[16px] md:w-[150px]" style={{ background: color }}>
+              <Link to={project.id} className="relative block h-[76px] w-[96px] flex-none overflow-hidden rounded-[16px] sm:h-[88px] sm:w-[120px] md:w-[150px]" style={{ background: color }}>
                 {project.thumbnail && <img src={project.thumbnail} alt="" className="h-full w-full object-cover" loading="lazy" />}
                 <span className="absolute top-1.5 left-1.5 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: color, color: color === "#c8f542" ? "#111" : "#fff" }}>
                   {String(i + 1).padStart(2, "0")}
@@ -293,7 +300,7 @@ function ProjectList({ list, onDelete }) {
               </Link>
               <Link to={project.id} className="min-w-0 flex-1 rounded-xl">
                 {project.tag && <span className="mb-1 inline-block rounded-full border border-[var(--line-strong)] px-2.5 py-0.5 text-[11px] font-medium tracking-[.06em] uppercase">{project.tag}</span>}
-                <p className="truncate text-[17px] font-bold">{project.title || "Untitled project"}</p>
+                <p className="truncate text-base font-bold sm:text-[17px]">{project.title || "Untitled project"}</p>
                 <p className="truncate text-sm text-[var(--muted)]">{project.shortDesc || "No short description"}</p>
               </Link>
               <div className="hidden flex-none items-center gap-1 md:flex">

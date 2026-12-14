@@ -6,7 +6,7 @@ import { ToastContext, useToast } from "./hooks";
 
 /* ---------- Form controls ---------- */
 
-export const inputClass = "w-full rounded-2xl border border-[var(--line-strong)] bg-white px-4 py-3 text-[15px] outline-none transition placeholder:text-black/40 hover:border-black/40 focus:border-[var(--blue)] focus:ring-4 focus:ring-[#0a37ff]/15 disabled:bg-black/5";
+export const inputClass = "w-full rounded-2xl border border-[var(--line-strong)] bg-white px-4 py-3 text-base outline-none md:text-[15px] transition placeholder:text-black/40 hover:border-black/40 focus:border-[var(--blue)] focus:ring-4 focus:ring-[#0a37ff]/15 disabled:bg-black/5";
 
 const BUTTON = "inline-flex flex-none items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,border-color,color,transform] active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100";
 const VARIANTS = {
@@ -16,8 +16,9 @@ const VARIANTS = {
   danger: "bg-[var(--danger)] text-white hover:bg-[#a51d14]",
 };
 // Sizes live here, not in className, so two height or padding classes never compete.
-const SIZES = { md: "h-11 px-5", sm: "h-9 px-4", xs: "h-8 px-3" };
-const ICON_ONLY = { md: "h-11 w-11", sm: "h-9 w-9", xs: "h-8 w-8" };
+// "touch" is 44px tall on phones, so it is easy to tap, and compact (like xs) from md up.
+const SIZES = { md: "h-11 px-5", sm: "h-9 px-4", xs: "h-8 px-3", touch: "h-11 px-4 md:h-8 md:px-3" };
+const ICON_ONLY = { md: "h-11 w-11", sm: "h-9 w-9", xs: "h-8 w-8", touch: "h-11 w-11 md:h-8 md:w-8" };
 
 export function Button({ variant = "secondary", size = "md", icon: Icon, children, className = "", to, href, ...props }) {
   const cls = `${BUTTON} ${children ? SIZES[size] : ICON_ONLY[size]} ${VARIANTS[variant]} ${className}`;
@@ -119,7 +120,7 @@ export function ConfirmDelete({ onConfirm, what, compact = false }) {
 
   if (!asking) {
     return compact
-      ? <button type="button" className="grid h-9 w-9 place-items-center rounded-full text-black/60 transition hover:bg-[#c8261c14] hover:text-[var(--danger)]" onClick={() => setAsking(true)} aria-label={`Delete ${what}`}><FiTrash2 aria-hidden="true" /></button>
+      ? <button type="button" className="grid h-11 w-11 flex-none place-items-center rounded-full text-black/60 md:h-9 md:w-9 transition hover:bg-[#c8261c14] hover:text-[var(--danger)]" onClick={() => setAsking(true)} aria-label={`Delete ${what}`}><FiTrash2 aria-hidden="true" /></button>
       : <Button variant="ghost" icon={FiTrash2} onClick={() => setAsking(true)} aria-label={`Delete ${what}`}>Delete</Button>;
   }
 
@@ -135,14 +136,14 @@ export function ConfirmDelete({ onConfirm, what, compact = false }) {
 
   return (
     <span className="inline-flex flex-none items-center gap-0.5 rounded-full bg-[#c8261c0f] p-0.5" role="group" aria-label={`Confirm deleting ${what}`}>
-      <Button variant="danger" size={compact ? "xs" : "sm"} onClick={confirm} disabled={busy} autoFocus>{busy ? "Deleting…" : "Delete"}</Button>
-      <Button variant="ghost" size={compact ? "xs" : "sm"} onClick={() => setAsking(false)} disabled={busy}>Keep</Button>
+      <Button variant="danger" size={compact ? "touch" : "sm"} onClick={confirm} disabled={busy} autoFocus>{busy ? "Deleting…" : "Delete"}</Button>
+      <Button variant="ghost" size={compact ? "touch" : "sm"} onClick={() => setAsking(false)} disabled={busy}>Keep</Button>
     </span>
   );
 }
 
 export function MoveButtons({ index, count, onMove, label, across = false }) {
-  const cls = "grid h-8 w-8 place-items-center rounded-full border border-[var(--line)] bg-white text-black/70 transition hover:border-[var(--ink)] hover:text-black disabled:opacity-30 disabled:hover:border-[var(--line)]";
+  const cls = "grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] bg-white text-black/70 transition hover:border-[var(--ink)] hover:text-black disabled:opacity-30 disabled:hover:border-[var(--line)] md:h-8 md:w-8";
   const [Earlier, Later] = across ? [FiArrowLeft, FiArrowRight] : [FiArrowUp, FiArrowDown];
   return (
     <div className={`flex flex-none gap-1 ${across ? "" : "flex-col"}`}>
@@ -153,6 +154,16 @@ export function MoveButtons({ index, count, onMove, label, across = false }) {
 }
 
 /* ---------- Images ---------- */
+
+/** Words for a mouse ("drop or click") or for a touch screen ("tap"), whichever the device has. */
+export function Touch({ mouse, touch }) {
+  return (
+    <>
+      <span className="[@media(hover:none)]:hidden">{mouse}</span>
+      <span className="hidden [@media(hover:none)]:inline">{touch}</span>
+    </>
+  );
+}
 
 /** Click to pick, or drag files onto it. Images by default; pass accept and check for other files. */
 export function Dropzone({ onFiles, multiple = false, disabled = false, className = "", children, accept = "image/*", check = checkImage }) {
@@ -198,22 +209,22 @@ export function ImageField({ label, url, file, onFile, hint, aspect = "aspect-[1
         {preview ? (
           <>
             <img src={preview} alt="" className="absolute inset-0 h-full w-full object-cover" />
-            <span className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-full bg-black/75 px-4 py-2 text-sm font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100">
-              <FiUploadCloud aria-hidden="true" /> Drop or click to replace
+            <span className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-full bg-black/75 px-4 py-2 text-sm font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+              <FiUploadCloud aria-hidden="true" /> <Touch mouse="Drop or click to replace" touch="Tap to replace" />
             </span>
           </>
         ) : (
           <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
             <FiUploadCloud className="h-7 w-7 text-black/50" aria-hidden="true" />
-            <span className="text-sm font-medium">Drop an image or click to choose</span>
+            <span className="text-sm font-medium"><Touch mouse="Drop an image or click to choose" touch="Tap to choose an image" /></span>
             <span className="text-xs text-[var(--muted)]">PNG, JPG, WEBP or SVG, up to 25 MB</span>
           </span>
         )}
       </Dropzone>
       <div className="mt-1.5 flex items-center justify-between gap-3 text-[13px] text-[var(--muted)]">
-        <span>{file ? `${file.name} uploads when you save` : hint}</span>
+        <span className="min-w-0 break-words">{file ? `${file.name} uploads when you save` : hint}</span>
         {(file || (optional && url)) && onClear && (
-          <button type="button" className="font-medium text-black underline-offset-4 hover:underline" onClick={onClear}>
+          <button type="button" className="-my-3 flex-none py-3 font-medium text-black underline-offset-4 hover:underline" onClick={onClear}>
             {file ? "Undo" : "Remove"}
           </button>
         )}
@@ -224,8 +235,8 @@ export function ImageField({ label, url, file, onFile, hint, aspect = "aspect-[1
 
 export function Progress({ value, label }) {
   return (
-    <div className="flex items-center gap-3 text-sm" role="status">
-      <span className="h-1.5 w-32 overflow-hidden rounded-full bg-black/10">
+    <div className="flex min-w-0 items-center gap-3 text-sm" role="status">
+      <span className="h-1.5 w-24 flex-none overflow-hidden md:w-32 rounded-full bg-black/10">
         <span className="block h-full rounded-full bg-[var(--blue)] transition-[width]" style={{ width: `${Math.round(value * 100)}%` }} />
       </span>
       {label}
@@ -248,9 +259,9 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2 md:inset-x-auto md:right-6 md:bottom-6 md:items-end" aria-live="polite">
+      <div className="pointer-events-none fixed inset-x-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-50 flex flex-col items-center gap-2 md:inset-x-auto md:right-6 md:bottom-6 md:items-end" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.key} className="adm-toast pointer-events-auto flex max-w-md items-center gap-3 rounded-full bg-[var(--ink)] py-2.5 pr-5 pl-2.5 text-sm text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,.45)]">
+          <div key={t.key} className="adm-toast pointer-events-auto flex max-w-md items-center gap-3 rounded-[24px] bg-[var(--ink)] py-2.5 pr-5 pl-2.5 text-sm text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,.45)]">
             <span className={`grid h-7 w-7 flex-none place-items-center rounded-full ${t.tone === "error" ? "bg-[var(--danger)]" : "bg-[var(--lime)] text-[var(--ink)]"}`}>
               {t.tone === "error" ? <FiAlertCircle aria-hidden="true" /> : <FiCheck aria-hidden="true" />}
             </span>

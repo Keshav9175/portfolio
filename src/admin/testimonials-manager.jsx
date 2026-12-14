@@ -84,7 +84,7 @@ function TestimonialForm({ items, nextOrder, onSaved, onDelete }) {
 
   return (
     <form onSubmit={save} noValidate>
-      <Link to="/admin/testimonials" className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-black">
+      <Link to="/admin/testimonials" className="mb-2 inline-flex items-center gap-2 py-3 text-sm font-medium text-[var(--muted)] hover:text-black">
         <FiArrowLeft aria-hidden="true" /> All testimonials
       </Link>
       <PageHeader title={item ? `Letter from ${item.name}` : "New testimonial"} description="Shown as a sealed letter in the “Kind words” section." />
