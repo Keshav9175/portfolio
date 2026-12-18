@@ -163,26 +163,55 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-ring__copy h2 { display: flex; flex-direction: column; font-size: clamp(60px, 8.4vw, 128px); font-weight: 900; line-height: .9; letter-spacing: -.035em; }
 .hl-ring__copy p { margin: 28px 0 24px; color: #444; }
 
-/* ---------- Through my lens: one picture zooms out into a gallery wall ---------- */
-.hl-lens { position: relative; height: 340vh; background: #0b0b0c; }
-.hl-lens__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.hl-lens__wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); gap: calc(12px * var(--out, 0)); padding: calc(12px * var(--out, 0)); transform: scale(var(--zoom, 5)); will-change: transform; }
-.hl-shot { position: relative; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: calc(14px * var(--out, 0)); background: #1b1b1f; cursor: pointer; transition: opacity .35s; }
-.hl-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2, .8, .2, 1); }
-.hl-shot span { position: absolute; left: 12px; bottom: 12px; padding: 5px 14px; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 13px; font-weight: 700; text-transform: capitalize; opacity: 0; translate: 0 14px; transition: opacity .25s, translate .35s cubic-bezier(.3, 1.6, .5, 1); }
-/* Once the whole wall is visible, the picture under the pointer takes the spotlight. */
-.hl-lens--wall .hl-lens__wall:has(.hl-shot:hover) .hl-shot:not(:hover) { opacity: .35; }
-.hl-lens--wall .hl-shot:hover img { scale: 1.1; }
-.hl-lens--wall .hl-shot:hover span, .hl-shot:focus-visible span { opacity: 1; translate: 0 0; }
-.hl-lens__title { position: absolute; inset: 0; display: grid; place-content: center; color: #fff; font-size: clamp(70px, 12vw, 210px); font-weight: 900; line-height: .88; letter-spacing: -.045em; text-align: center; text-transform: uppercase; text-shadow: 0 8px 40px #00000073; opacity: calc(1 - var(--out, 0) * 1.8); scale: calc(1 - var(--out, 0) * .25); pointer-events: none; }
-.hl-lens__hint { position: absolute; left: 50%; bottom: 30px; translate: -50% 0; padding: 9px 20px; border-radius: 999px; background: #000000a6; color: #fff; font-size: 14px; white-space: nowrap; opacity: calc(1 - var(--out, 0) * 3); pointer-events: none; }
-/* Phones and upright tablets: six portrait frames, 3 across and 2 down, centred on the screen.
-   The class comes from the same PHONE query the script uses, so the two always agree. */
-.hl-lens--phone .hl-lens__stage { display: grid; align-content: center; }
-.hl-lens--phone .hl-lens__wall { position: relative; inset: auto; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); aspect-ratio: 1; }
-.hl-lens--phone .hl-lens__title { font-size: clamp(56px, 17vw, 130px); }
-/* No hover on touch screens: show each caption once the wall has settled. */
-.hl-lens--phone.hl-lens--wall .hl-shot span { left: 8px; bottom: 8px; max-width: calc(100% - 16px); overflow: hidden; padding: 4px 10px; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; opacity: 1; translate: 0 0; }
+/* ---------- Through my lens: a riso-printed zine cover ---------- */
+/* Photos are cut into shapes and printed in one ink (an SVG duotone filter) with a
+   second ink off-register behind. No blend modes or backdrop filters, so scrolling
+   only moves layers the browser has already painted. */
+.hl-riso { --riso-blue: #0078bf; --riso-orange: #ff4820; --riso-purple: #7a25f9; position: relative; height: 300vh; }
+.hl-riso__defs { position: absolute; width: 0; height: 0; }
+.hl-riso__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #f7f3ee; }
+/* Paper grain */
+.hl-riso__stage::after { content: ""; position: absolute; inset: 0; z-index: 30; opacity: .22; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.hl-riso__piece { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; will-change: transform; }
+.hl-riso__piece:hover, .hl-riso__piece:focus-visible { z-index: 25 !important; }
+.hl-riso__piece:focus-visible { outline: 3px solid #111; outline-offset: 6px; }
+.hl-riso__under, .hl-riso__ink { position: absolute; inset: 0; }
+.hl-riso__under { translate: 8px 7px; background: var(--riso-under); }
+.hl-riso__ink { overflow: hidden; background: #f7f3ee; }
+.hl-riso__ink img { width: 100%; height: 100%; object-fit: cover; filter: var(--riso-ink); }
+.hl-riso__piece:hover img, .hl-riso__piece:focus-visible img { filter: none; }
+.hl-riso__piece--circle > * { border-radius: 50%; }
+.hl-riso__piece--arch > * { border-radius: 999px 999px 6px 6px; }
+.hl-riso__piece--pill > * { border-radius: 999px; }
+.hl-riso__piece--torn > * { clip-path: polygon(0 6%, 4% 0, 9% 5%, 15% 1%, 21% 6%, 27% 0, 34% 4%, 41% 1%, 47% 6%, 54% 0, 61% 5%, 68% 1%, 74% 6%, 81% 0, 88% 5%, 94% 1%, 100% 6%, 100% 94%, 95% 100%, 89% 95%, 82% 99%, 76% 94%, 69% 100%, 62% 95%, 55% 99%, 48% 94%, 41% 100%, 34% 95%, 27% 99%, 20% 94%, 13% 100%, 7% 95%, 0 99%); }
+
+.hl-riso__title { position: absolute; inset: 0; margin: 0; font-weight: 900; text-transform: uppercase; pointer-events: none; }
+.hl-riso__through { position: absolute; left: 2.5vw; top: 50%; z-index: 1; color: var(--riso-blue); font-size: min(16.5vh, 12vw); line-height: .8; letter-spacing: -.05em; writing-mode: vertical-rl; rotate: 180deg; translate: 0 -50%; }
+.hl-riso__mylens { position: absolute; right: 4vw; bottom: 6vh; z-index: 20; color: transparent; -webkit-text-stroke: 2px var(--riso-purple); font-size: min(18vh, 11vw); line-height: .82; letter-spacing: -.04em; text-align: right; }
+
+.hl-riso__decor { position: absolute; z-index: 21; opacity: var(--riso-decor, 0); pointer-events: none; }
+.hl-riso__label { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.6; text-transform: uppercase; }
+.hl-riso__label--issue { left: 14vw; top: 5vh; }
+.hl-riso__label--colophon { right: 4vw; top: 5vh; text-align: right; }
+.hl-riso__note { left: 66vw; top: 79vh; margin: 0; color: #111; font-size: 20px; font-style: italic; rotate: -6deg; }
+.hl-riso__tape { z-index: 22; width: 90px; height: 26px; background: #ffffffb3; box-shadow: 0 1px 3px #0000001f; }
+
+/* Phones and upright tablets: a taller arrangement, with the class from the same PHONE query the script uses. */
+.hl-riso--phone .hl-riso__through { font-size: min(13vh, 15vw); }
+.hl-riso--phone .hl-riso__mylens { bottom: 4vh; font-size: min(11vh, 17vw); }
+.hl-riso--phone .hl-riso__label { font-size: 10px; }
+.hl-riso--phone .hl-riso__label--issue { left: 12vw; top: 4vh; }
+.hl-riso--phone .hl-riso__label--colophon { display: none; }
+.hl-riso--phone .hl-riso__note { left: 10vw; top: 79vh; font-size: 16px; }
+.hl-riso--phone .hl-riso__tape { width: 64px; height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-riso { height: auto; }
+  .hl-riso__stage { position: relative; }
+  .hl-riso__piece { transform: none !important; }
+  .hl-riso__decor { opacity: 1; }
+}
 
 /* Enlarged picture */
 .hl-lightbox { margin: auto; padding: 0; border: 0; background: transparent; text-align: center; }

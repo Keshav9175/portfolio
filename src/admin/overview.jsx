@@ -108,7 +108,7 @@ export default function Overview() {
           count={lens.items.length}
           loading={lens.loading}
           className="xl:col-span-12"
-          note={lens.items.length ? null : "Showing placeholder stock photos. Upload your own to replace them."}
+          note={lens.items.length ? null : "The collage is empty. Upload your photos to fill it."}
         >
           {lens.items.length ? (
             <Strip>

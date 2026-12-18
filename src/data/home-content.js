@@ -58,15 +58,6 @@ export const emotes = [
   "p6-zipped", "p7-imp", "p8-mustache", "p8-disgusted", "p8-hat", "p8-shok",
 ].map((name) => `/images/emotes/${name}.webp`);
 
-// Stand-in pictures from Lorem Picsum (picsum.photos), used while
-// public/images/gallery is empty. They are stock photos, not Keshav's own work.
-export const stockArt = [
-  [1015, "River valley"], [1043, "Evening light"], [1022, "Northern sky"], [1039, "Falling water"],
-  [1050, "Open coast"], [1069, "Deep blue"], [1018, "High ground"], [1080, "Fresh pick"],
-  [1036, "Winter cabin"], [1025, "Good company"], [1019, "Quiet cliffs"], [1067, "City lines"],
-  [1084, "Cold shore"], [250, "Behind the lens"], [292, "Kitchen colours"], [429, "Berry season"],
-].map(([id, caption]) => ({ id, caption }));
-
 // Fallback only: the site reads client logos from Firestore (Admin > Client logos).
 // These point at the same files in admin-uploads/clients/.
 export const clients = [

@@ -31,6 +31,30 @@ export function checkPdf(file) {
 }
 
 /**
+ * Scales a photo down so its longest side is at most `maxSide` pixels and saves
+ * it as WEBP. Phone photos are often 6000 px or more: the site would decode
+ * each into hundreds of megabytes of memory, which makes scrolling stutter.
+ * SVGs, GIFs and photos already small enough are returned unchanged.
+ */
+export async function shrinkImage(file, maxSide = 2000) {
+  if (!/^image\/(jpeg|png|webp|avif|heic|heif)$/.test(file.type)) return file;
+  const bitmap = await createImageBitmap(file);
+  const scale = maxSide / Math.max(bitmap.width, bitmap.height);
+  if (scale >= 1) {
+    bitmap.close();
+    return file;
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.82));
+  if (!blob) return file;
+  return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
+}
+
+/**
  * With a base name ("cover") the file is saved as cover-20261128-104512.png;
  * without one it keeps its own name after a timestamp. The time in the name
  * gives every upload its own link, so a replaced image is never served stale.
