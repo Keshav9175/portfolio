@@ -45,12 +45,11 @@ export default function Achievements() {
   const clients = useClients();
 
   const items = [
-    { icon: "fighting", value: yearsOfExperience(), suffix: "+", label: "Years", note: "Of hands-on experience", color: "#111", ink: "#fff" },
     { icon: "chest", value: aboutPage.projects, suffix: "+", label: "Projects", note: "Designed and shipped", color: "#0a37ff", ink: "#fff" },
     { icon: "level", value: clients.length, label: "Brands", note: "Teamed up with", color: "#ff4820", ink: "#fff" },
     { icon: "keyboard", value: TOOLS.length, label: "Tools", note: "In my toolkit", color: "#c8f542", ink: "#111" },
     { icon: "gamepad", value: services.length, label: "Skills", note: "Ready to play", color: "#7a25f9", ink: "#fff" },
-    { icon: "adventure", text: "India", label: "Home base", note: "Working with people anywhere", color: "#17a673", ink: "#fff" },
+    { icon: "adventure", value: yearsOfExperience(), suffix: "+", label: "Years", note: "Of hands-on experience", color: "#17a673", ink: "#fff" },
   ];
 
   return (

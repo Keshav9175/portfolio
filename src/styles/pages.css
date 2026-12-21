@@ -191,7 +191,7 @@
 
 /* Achievements */
 .hl-ach { padding-block: 130px 40px; }
-.hl-ach__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.hl-ach__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .hl-ach__grid li { position: relative; display: flex; flex-direction: column; min-height: 340px; padding: 22px; overflow: hidden; border-radius: 28px; transition: translate .45s cubic-bezier(.3, 1.6, .5, 1); }
 .hl-ach__grid li:hover { translate: 0 -10px; }
 .hl-ach__badge { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
