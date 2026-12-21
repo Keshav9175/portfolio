@@ -41,7 +41,15 @@ export const aboutMe = {
 
 // From the previous About page.
 export const aboutPage = {
-  intro: "I'm a passionate UI/UX designer and frontend developer who loves creating clean, user-focused digital experiences. I blend creativity with functionality to design interfaces that look good and are easy to use. I design in Figma, Adobe XD and Illustrator, then bring those designs to life with HTML, CSS, JavaScript and React.",
+  intro: "Every screen should explain itself. I design products in Figma and build them in React, so what ships is what was designed. Lately that means healthcare software for clinics in the US: provider portals, patient portals and the admin tools behind them.",
+  // The years-of-experience figure is counted from this month (first design role).
+  careerStart: "2024-10-01",
+  // Roles only: no company names.
+  journey: [
+    { year: "2024", role: "Design intern" },
+    { year: "2025", role: "UI/UX designer, SaaS" },
+    { year: "2026", role: "UI/UX designer, healthcare" },
+  ],
 };
 
 // The showreel, built and rendered in ../about-intro-video (Remotion, composition AboutFlow).

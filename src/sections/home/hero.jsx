@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import ToolRing from "./tool-ring";
 import { gsap } from "gsap";
 
 export default function HeroTwo() {
@@ -148,35 +149,17 @@ export default function HeroTwo() {
             <div className="absolute bottom-[28px] left-[var(--gutter)] z-[30] pointer-events-none">
                 <div className="relative w-[140px] h-[140px] flex items-center justify-center">
 
-                    {/* Rotating Circular Text */}
-                    <svg
-                        viewBox="0 0 300 300"
+                    {/* Rotating ring: each tool's name followed by its icon */}
+                    <ToolRing
+                        id="circlePath"
+                        radius={120}
+                        fontSize={24}
+                        letterSpacing={3}
+                        iconSize={26}
+                        gap={10}
+                        fill="#000"
                         className="absolute inset-0 w-full h-full rotating-text"
-                    >
-                        <defs>
-                            <path
-                                id="circlePath"
-                                d="
-                      M 150,150
-                      m -120,0
-                      a 120,120 0 1,1 240,0
-                      a 120,120 0 1,1 -240,0
-                    "
-                            />
-                        </defs>
-
-                        <text
-                            fill="#000"
-                            fontSize="24"
-                            letterSpacing="3"
-                            fontWeight="600"
-                            textTransform="uppercase"
-                        >
-                            <textPath href="#circlePath">
-                                ✦ UI ✦ UX ✦ DESIGN ✦ CREATIVE ✦ WEB DEVELOPMENT
-                            </textPath>
-                        </text>
-                    </svg>
+                    />
 
                     {/* Center PNG */}
                     <img

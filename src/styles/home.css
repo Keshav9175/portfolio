@@ -164,14 +164,14 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-ring__copy p { margin: 28px 0 24px; color: #444; }
 
 /* ---------- Through my lens: a riso-printed zine cover ---------- */
-/* Photos are cut into shapes and printed in one ink (an SVG duotone filter) with a
-   second ink off-register behind. No blend modes or backdrop filters, so scrolling
-   only moves layers the browser has already painted. */
-.hl-riso { --riso-blue: #0078bf; --riso-orange: #ff4820; --riso-purple: #7a25f9; position: relative; height: 300vh; }
+/* Photos are cut into shapes and printed in one ink with a second ink off-register
+   behind. The ink is baked into small canvases once (see RisoPhoto), and the grain
+   sits on its own layer, so scrolling only moves layers already painted. */
+.hl-riso { --riso-blue: #0078bf; --riso-orange: #ff4820; --riso-purple: #7a25f9; position: relative; height: 250vh; }
 .hl-riso__defs { position: absolute; width: 0; height: 0; }
 .hl-riso__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #f7f3ee; }
 /* Paper grain */
-.hl-riso__stage::after { content: ""; position: absolute; inset: 0; z-index: 30; opacity: .22; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hl-riso__stage::after { content: ""; position: absolute; inset: 0; z-index: 30; opacity: .22; pointer-events: none; transform: translateZ(0); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 .hl-riso__piece { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; will-change: transform; }
 .hl-riso__piece:hover, .hl-riso__piece:focus-visible { z-index: 25 !important; }
@@ -179,8 +179,10 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-riso__under, .hl-riso__ink { position: absolute; inset: 0; }
 .hl-riso__under { translate: 8px 7px; background: var(--riso-under); }
 .hl-riso__ink { overflow: hidden; background: #f7f3ee; }
-.hl-riso__ink img { width: 100%; height: 100%; object-fit: cover; filter: var(--riso-ink); }
-.hl-riso__piece:hover img, .hl-riso__piece:focus-visible img { filter: none; }
+.hl-riso__ink canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
+.hl-riso__ink.is-ready .hl-riso__inked { opacity: 1; }
+.hl-riso__ink.is-css-filter .hl-riso__inked { filter: var(--riso-ink); }
+.hl-riso__piece:hover .is-ready .hl-riso__colour, .hl-riso__piece:focus-visible .is-ready .hl-riso__colour { opacity: 1; }
 .hl-riso__piece--circle > * { border-radius: 50%; }
 .hl-riso__piece--arch > * { border-radius: 999px 999px 6px 6px; }
 .hl-riso__piece--pill > * { border-radius: 999px; }

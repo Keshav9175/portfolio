@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Lightbox from "./lightbox";
 import useScrollProgress from "../../hooks/use-scroll-progress";
 import { useLensPhotos } from "../../data/use-site-data";
@@ -12,16 +12,17 @@ const INKS = { blue: [0, 120, 191], orange: [255, 72, 32], purple: [122, 37, 249
  * Pieces of the collage, in stacking order. Each is cut to a shape, printed in
  * one ink with a second ink showing off-register behind it.
  * box: left, top, width, height in % of the screen (height 0 = square).
- * from: where it flies in from, in vw, vh and degrees.
+ * from: how far out it starts, in vw, vh and degrees. Kept small so the pieces
+ * are on screen from the first moment and drift into place, never an empty page.
  */
 const PIECES = [
-  { shape: "circle", ink: "blue", under: "purple", rot: 0, from: [-60, -40, -20], desktop: [14, 12, 26, 0], phone: [12, 13, 46, 0] },
-  { shape: "arch", ink: "purple", under: "blue", rot: 3, from: [0, -90, 10], desktop: [44, 8, 17, 58], phone: [58, 9, 30, 30] },
-  { shape: "torn", ink: "orange", under: "purple", rot: -3, from: [-80, 60, -8], desktop: [20, 62, 42, 24], phone: [12, 61, 74, 13] },
-  { shape: "rect", ink: "purple", under: "orange", rot: -7, from: [90, -40, 20], desktop: [64, 12, 14, 30], phone: [14, 39, 32, 19] },
-  { shape: "pill", ink: "blue", under: "orange", rot: 4, from: [80, 30, 14], desktop: [82, 14, 9, 42], phone: [80, 41, 13, 22] },
-  { shape: "rect", ink: "orange", under: "blue", rot: 5, from: [70, 90, -12], desktop: [62, 46, 17, 28], phone: [50, 42, 28, 16] },
-  { shape: "circle", ink: "purple", under: "blue", rot: 0, from: [-30, 80, 30], desktop: [34, 40, 11, 0], phone: [38, 30, 22, 0] },
+  { shape: "circle", ink: "blue", under: "purple", rot: 0, from: [-14, -12, -16], desktop: [14, 12, 26, 0], phone: [12, 13, 46, 0] },
+  { shape: "arch", ink: "purple", under: "blue", rot: 3, from: [0, -18, 10], desktop: [44, 8, 17, 58], phone: [58, 9, 30, 30] },
+  { shape: "torn", ink: "orange", under: "purple", rot: -3, from: [-10, 16, -9], desktop: [20, 62, 42, 24], phone: [12, 61, 74, 13] },
+  { shape: "rect", ink: "purple", under: "orange", rot: -7, from: [14, -14, 15], desktop: [64, 12, 14, 30], phone: [14, 39, 32, 19] },
+  { shape: "pill", ink: "blue", under: "orange", rot: 4, from: [16, 8, 13], desktop: [82, 14, 9, 42], phone: [80, 41, 13, 22] },
+  { shape: "rect", ink: "orange", under: "blue", rot: 5, from: [12, 16, -12], desktop: [62, 46, 17, 28], phone: [50, 42, 28, 16] },
+  { shape: "circle", ink: "purple", under: "blue", rot: 0, from: [-8, 14, 22], desktop: [34, 40, 11, 0], phone: [38, 30, 22, 0] },
 ];
 
 // Which uploaded photo each piece shows (by position in the admin list).
@@ -64,6 +65,63 @@ function DuotoneFilters() {
   );
 }
 
+// Photos are prepared one at a time, so only one full-size camera image is ever decoded at once.
+let queue = Promise.resolve();
+const enqueue = (task) => (queue = queue.then(task, task));
+const canFilter = typeof CanvasRenderingContext2D !== "undefined" && "filter" in CanvasRenderingContext2D.prototype;
+
+/**
+ * A photo shrunk to the size it is shown at and printed in its ink once, on two
+ * small canvases (ink, and full colour for hover). The uploaded originals can be
+ * camera-sized (48 MP); filtering those live on every frame is what made the
+ * section lag. Starts only when `active`.
+ */
+function RisoPhoto({ src, ink, active }) {
+  const box = useRef(null);
+  const inked = useRef(null);
+  const colour = useRef(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!src || !active) return undefined;
+    let cancelled = false;
+    setReady(false);
+    enqueue(async () => {
+      if (cancelled || !box.current) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+      try { await img.decode(); } catch { return; }
+      if (cancelled || !box.current) return;
+      const { width, height } = box.current.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const scale = Math.min(1, Math.max((width * dpr) / img.naturalWidth, (height * dpr) / img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const small = await createImageBitmap(img, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" });
+      img.src = "";
+      if (cancelled || !inked.current || !colour.current) { small.close(); return; }
+      for (const [canvas, filter] of [[colour.current, "none"], [inked.current, canFilter ? `url(#riso-${ink})` : "none"]]) {
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.filter = filter;
+        ctx.drawImage(small, 0, 0);
+      }
+      small.close();
+      setReady(true);
+    });
+    return () => { cancelled = true; };
+  }, [src, ink, active]);
+
+  return (
+    <span className={`hl-riso__ink${ready ? " is-ready" : ""}${canFilter ? "" : " is-css-filter"}`} ref={box}>
+      <canvas className="hl-riso__inked" ref={inked} />
+      <canvas className="hl-riso__colour" ref={colour} />
+    </span>
+  );
+}
+
 const Star = ({ ink, left, top, size }) => (
   <svg className="hl-riso__star hl-riso__decor" style={{ left: `${left}%`, top: `${top}%`, color: `var(--riso-${ink})` }} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
     <path fill="currentColor" d="M50 0 58 38 100 50 58 62 50 100 42 62 0 50 42 38Z" />
@@ -80,6 +138,7 @@ export default function Gallery() {
   const layout = phone ? "phone" : "desktop";
   const [open, setOpen] = useState(null);
   const pieceRefs = useRef([]);
+  const [near, setNear] = useState(false);
 
   const pieces = useMemo(() => PIECES.map((piece, k) => {
     const photo = photos.length ? photos[PHOTO_FOR_PIECE[k] % photos.length] : null;
@@ -100,16 +159,29 @@ export default function Gallery() {
   }), [photos, layout]);
 
   // Writes styles straight to the elements, so scrolling never re-renders React.
-  const update = useCallback((progress, el) => {
+  // Progress runs from the section's top entering the screen (0) to the end of
+  // the pinned part (1), so the collage is already forming as it scrolls in.
+  const update = useCallback((_, el) => {
+    const travel = el.offsetHeight;
+    const progress = clamp((window.innerHeight - el.getBoundingClientRect().top) / travel);
     pieceRefs.current.forEach((node, k) => {
       if (!node) return;
-      const t = smooth(clamp((progress - k * 0.06) / 0.45));
+      const t = smooth(clamp((progress - 0.05 - k * 0.04) / 0.4));
       const [x, y, r] = PIECES[k].from;
       node.style.transform = `translate(${lerp(x, 0, t)}vw, ${lerp(y, 0, t)}vh) rotate(${lerp(r, PIECES[k].rot, t)}deg)`;
     });
-    el.style.setProperty("--riso-decor", smooth(clamp((progress - 0.4) / 0.3)).toFixed(3));
+    el.style.setProperty("--riso-decor", smooth(clamp((progress - 0.35) / 0.25)).toFixed(3));
   }, []);
   const section = useScrollProgress(update);
+
+  // Start preparing photos when the section is about two screens away.
+  useEffect(() => {
+    const el = section.current;
+    if (!el || near) return undefined;
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "200% 0px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [section, near]);
 
   return (
     <section className={`hl-riso hl-riso--${layout}`} ref={section} aria-labelledby="lens-title">
@@ -137,9 +209,7 @@ export default function Gallery() {
             key={k}
           >
             <span className="hl-riso__under" />
-            <span className="hl-riso__ink">
-              {piece.photo && <img src={piece.photo.src} alt="" loading="lazy" decoding="async" draggable={false} />}
-            </span>
+            <RisoPhoto src={piece.photo?.src} ink={piece.ink} active={near} key={`${layout}-${piece.photo?.src}`} />
           </button>
         ))}
 
