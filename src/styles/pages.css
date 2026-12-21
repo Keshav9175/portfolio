@@ -163,17 +163,13 @@
 .hl-player__clock i { width: 9px; height: 9px; border-radius: 50%; background: #17a673; box-shadow: 0 0 0 4px #17a67333; }
 .hl-player__name { font-size: clamp(36px, 3.6vw, 60px); font-weight: 900; line-height: .95; letter-spacing: -.035em; text-transform: uppercase; }
 .hl-player__class { margin-top: 10px; color: var(--primary-text); font-size: clamp(17px, 1.4vw, 21px); font-weight: 700; }
-/* Years of experience: the loudest number on the page, with the path behind it */
-.hl-player__exp { display: flex; flex-wrap: wrap; align-items: center; gap: 18px clamp(24px, 3vw, 44px); margin-top: 26px; padding: 18px 0; border-block: 2px solid #111; }
-.hl-player__years { display: flex; align-items: center; gap: 14px; margin: 0; }
-.hl-player__years b { color: var(--primary-text); font-size: clamp(64px, 6.4vw, 108px); font-weight: 900; line-height: .8; letter-spacing: -.06em; }
-.hl-player__years span { font-size: clamp(15px, 1.15vw, 18px); font-weight: 800; line-height: 1.2; }
-.hl-player__journey { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: min(100%, 400px); margin: 0; padding: 0; list-style: none; }
-.hl-player__journey::before { content: ""; position: absolute; top: 5px; left: 6px; right: calc((100% - 44px) / 3 - 6px); height: 2px; background: #11111133; }
-.hl-player__journey li { position: relative; padding-top: 20px; color: #4a4a4a; font-size: 13px; font-weight: 600; line-height: 1.3; max-width: 13ch; }
-.hl-player__journey li::before { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: #111; }
-.hl-player__journey li:last-child::before { background: var(--primary); box-shadow: 0 0 0 5px #7a25f933; }
-.hl-player__journey time { display: block; color: #111; font-size: 15px; font-weight: 900; }
+/* Experience: one quiet card of three facts under the title */
+.hl-player__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 600px; margin: 24px 0 0; padding: 0; list-style: none; border-radius: 20px; background: #fff; box-shadow: 0 1px 0 #0000000d, 0 14px 30px -20px #0000004d; }
+.hl-player__stats li { display: grid; align-content: start; gap: 6px; padding: 16px 20px; }
+.hl-player__stats li + li { border-left: 1px solid #0000001a; }
+.hl-player__stats b { font-size: clamp(20px, 1.7vw, 27px); font-weight: 900; line-height: 1.05; letter-spacing: -.03em; }
+.hl-player__stats li:first-child b { color: var(--primary-text); }
+.hl-player__stats span { color: #5a5a5a; font-size: 13px; font-weight: 600; line-height: 1.35; }
 .hl-player__intro { max-width: 600px; margin-top: 18px; color: #4a4a4a; font-size: 18px; line-height: 1.6; }
 .hl-player__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
@@ -195,7 +191,7 @@
 
 /* Achievements */
 .hl-ach { padding-block: 130px 40px; }
-.hl-ach__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.hl-ach__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .hl-ach__grid li { position: relative; display: flex; flex-direction: column; min-height: 340px; padding: 22px; overflow: hidden; border-radius: 28px; transition: translate .45s cubic-bezier(.3, 1.6, .5, 1); }
 .hl-ach__grid li:hover { translate: 0 -10px; }
 .hl-ach__badge { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
@@ -372,6 +368,9 @@
   .hl-player__hero { max-width: 250px; }
   .hl-player__name { font-size: 40px; }
   .hl-player__intro { font-size: 16px; }
+  .hl-player__stats li { padding: 12px; }
+  .hl-player__stats b { font-size: 17px; }
+  .hl-player__stats span { font-size: 12px; }
 
   /* Achievements: two columns; the last card spans both. */
   .hl-ach__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

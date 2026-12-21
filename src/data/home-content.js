@@ -44,11 +44,12 @@ export const aboutPage = {
   intro: "Every screen should explain itself. I design products in Figma and build them in React, so what ships is what was designed. Lately that means healthcare software for clinics in the US: provider portals, patient portals and the admin tools behind them.",
   // The years-of-experience figure is counted from this month (first design role).
   careerStart: "2024-10-01",
-  // Roles only: no company names.
-  journey: [
-    { year: "2024", role: "Design intern" },
-    { year: "2025", role: "UI/UX designer, SaaS" },
-    { year: "2026", role: "UI/UX designer, healthcare" },
+  // Shown as "10+" in the About page's achievements.
+  projects: 10,
+  // The other two cells of the experience card (the first is the years). No company names.
+  stats: [
+    { value: "3 teams", label: "Intern to UI/UX designer" },
+    { value: "Healthcare", label: "Current focus: US clinics" },
   ],
 };
 
@@ -103,3 +104,11 @@ export const testimonials = [
     text: "Consistently produces polished and thoughtful design solutions. Strong understanding of user flows, interaction design, and visual hierarchy across platforms.",
   },
 ];
+
+/** Whole years since the first design role (at least 1), e.g. 2 for "2+". */
+export function yearsOfExperience(start = aboutPage.careerStart) {
+  const from = new Date(start);
+  const now = new Date();
+  const months = (now.getFullYear() - from.getFullYear()) * 12 + now.getMonth() - from.getMonth();
+  return Math.max(1, Math.floor(months / 12));
+}

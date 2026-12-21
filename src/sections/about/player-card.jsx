@@ -1,4 +1,4 @@
-import { aboutPage, person } from "../../data/home-content";
+import { aboutPage, person, yearsOfExperience } from "../../data/home-content";
 import LocalTime from "../../components/ui/local-time";
 import PillButton from "../../components/ui/pill-button";
 import { useState } from "react";
@@ -6,13 +6,6 @@ import { useState } from "react";
 // A photo of Keshav. Until this file exists the card shows only the illustration.
 const PHOTO = "/images/me.webp";
 
-/** Whole years since the first design role, e.g. "2+". */
-const yearsSince = (start) => {
-  const from = new Date(start);
-  const now = new Date();
-  const months = (now.getFullYear() - from.getFullYear()) * 12 + now.getMonth() - from.getMonth();
-  return Math.max(1, Math.floor(months / 12));
-};
 
 /** The photo beside the introduction; clicking it flips the card to the illustration and back. */
 export default function PlayerCard() {
@@ -53,17 +46,15 @@ export default function PlayerCard() {
         <div className="hl-player__info">
           <h1 className="hl-player__name" id="player-title">{person.firstName} {person.lastName}</h1>
           <p className="hl-player__class">UI/UX designer · Frontend developer</p>
-          <div className="hl-player__exp">
-            <p className="hl-player__years">
-              <b>{yearsSince(aboutPage.careerStart)}+</b>
-              <span>years designing<br />and building products</span>
-            </p>
-            <ol className="hl-player__journey" aria-label="Career so far">
-              {aboutPage.journey.map(({ year, role }) => (
-                <li key={year}><time>{year}</time>{role}</li>
-              ))}
-            </ol>
-          </div>
+          <ul className="hl-player__stats" aria-label="Experience">
+            <li>
+              <b>{yearsOfExperience()}+ years</b>
+              <span>Designing and building products</span>
+            </li>
+            {aboutPage.stats.map(({ value, label }) => (
+              <li key={value}><b>{value}</b><span>{label}</span></li>
+            ))}
+          </ul>
           <p className="hl-player__intro">{aboutPage.intro}</p>
           <div className="hl-player__actions">
             <PillButton label="Let's talk" to="/connect" />
