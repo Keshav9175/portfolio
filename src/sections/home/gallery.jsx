@@ -4,25 +4,25 @@ import useScrollProgress from "../../hooks/use-scroll-progress";
 import { useLensPhotos } from "../../data/use-site-data";
 import { PHONE, useMedia } from "../../hooks/use-media";
 
-// Riso inks: the paper colour and the three colours each photo is printed in.
+// Photos are printed in black ink on the paper colour; hovering shows full colour.
 const PAPER = [247, 243, 238];
-const INKS = { blue: [0, 120, 191], orange: [255, 72, 32], purple: [122, 37, 249] };
+const BLACK = [17, 17, 17];
 
 /**
  * Pieces of the collage, in stacking order. Each is cut to a shape, printed in
- * one ink with a second ink showing off-register behind it.
+ * black and white, with an `under` colour showing off-register behind it.
  * box: left, top, width, height in % of the screen (height 0 = square).
  * from: how far out it starts, in vw, vh and degrees. Kept small so the pieces
  * are on screen from the first moment and drift into place, never an empty page.
  */
 const PIECES = [
-  { shape: "circle", ink: "blue", under: "purple", rot: 0, from: [-14, -12, -16], desktop: [14, 12, 26, 0], phone: [12, 13, 46, 0] },
-  { shape: "arch", ink: "purple", under: "blue", rot: 3, from: [0, -18, 10], desktop: [44, 8, 17, 58], phone: [58, 9, 30, 30] },
-  { shape: "torn", ink: "orange", under: "purple", rot: -3, from: [-10, 16, -9], desktop: [20, 62, 42, 24], phone: [12, 61, 74, 13] },
-  { shape: "rect", ink: "purple", under: "orange", rot: -7, from: [14, -14, 15], desktop: [64, 12, 14, 30], phone: [14, 39, 32, 19] },
-  { shape: "pill", ink: "blue", under: "orange", rot: 4, from: [16, 8, 13], desktop: [82, 14, 9, 42], phone: [80, 41, 13, 22] },
-  { shape: "rect", ink: "orange", under: "blue", rot: 5, from: [12, 16, -12], desktop: [62, 46, 17, 28], phone: [50, 42, 28, 16] },
-  { shape: "circle", ink: "purple", under: "blue", rot: 0, from: [-8, 14, 22], desktop: [34, 40, 11, 0], phone: [38, 30, 22, 0] },
+  { shape: "circle", under: "purple", rot: 0, from: [-14, -12, -16], desktop: [14, 12, 26, 0], phone: [12, 13, 46, 0] },
+  { shape: "arch", under: "blue", rot: 3, from: [0, -18, 10], desktop: [44, 8, 17, 58], phone: [58, 9, 30, 30] },
+  { shape: "torn", under: "purple", rot: -3, from: [-10, 16, -9], desktop: [20, 62, 42, 24], phone: [12, 61, 74, 13] },
+  { shape: "rect", under: "orange", rot: -7, from: [14, -14, 15], desktop: [64, 12, 14, 30], phone: [14, 39, 32, 19] },
+  { shape: "pill", under: "orange", rot: 4, from: [16, 8, 13], desktop: [82, 14, 9, 42], phone: [80, 41, 13, 22] },
+  { shape: "rect", under: "blue", rot: 5, from: [12, 16, -12], desktop: [62, 46, 17, 28], phone: [50, 42, 28, 16] },
+  { shape: "circle", under: "blue", rot: 0, from: [-8, 14, 22], desktop: [34, 40, 11, 0], phone: [38, 30, 22, 0] },
 ];
 
 // Which uploaded photo each piece shows (by position in the admin list).
@@ -41,26 +41,24 @@ const clamp = (v) => Math.max(0, Math.min(1, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-/** One duotone filter per ink: greyscale, a little extra contrast, then ink → paper. */
+/** The black-and-white print: greyscale, a little extra contrast, then black → paper. */
 function DuotoneFilters() {
-  const table = (channel) => (ink) => `${(ink[channel] / 255).toFixed(3)} ${(PAPER[channel] / 255).toFixed(3)}`;
+  const table = (channel) => `${(BLACK[channel] / 255).toFixed(3)} ${(PAPER[channel] / 255).toFixed(3)}`;
   return (
     <svg className="hl-riso__defs" aria-hidden="true" focusable="false">
-      {Object.entries(INKS).map(([name, ink]) => (
-        <filter id={`riso-${name}`} colorInterpolationFilters="sRGB" key={name}>
-          <feColorMatrix type="saturate" values="0" />
-          <feComponentTransfer>
-            <feFuncR type="linear" slope="1.35" intercept="-.12" />
-            <feFuncG type="linear" slope="1.35" intercept="-.12" />
-            <feFuncB type="linear" slope="1.35" intercept="-.12" />
-          </feComponentTransfer>
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues={table(0)(ink)} />
-            <feFuncG type="table" tableValues={table(1)(ink)} />
-            <feFuncB type="table" tableValues={table(2)(ink)} />
-          </feComponentTransfer>
-        </filter>
-      ))}
+      <filter id="riso-mono" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="1.35" intercept="-.12" />
+          <feFuncG type="linear" slope="1.35" intercept="-.12" />
+          <feFuncB type="linear" slope="1.35" intercept="-.12" />
+        </feComponentTransfer>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues={table(0)} />
+          <feFuncG type="table" tableValues={table(1)} />
+          <feFuncB type="table" tableValues={table(2)} />
+        </feComponentTransfer>
+      </filter>
     </svg>
   );
 }
@@ -71,12 +69,12 @@ const enqueue = (task) => (queue = queue.then(task, task));
 const canFilter = typeof CanvasRenderingContext2D !== "undefined" && "filter" in CanvasRenderingContext2D.prototype;
 
 /**
- * A photo shrunk to the size it is shown at and printed in its ink once, on two
- * small canvases (ink, and full colour for hover). The uploaded originals can be
- * camera-sized (48 MP); filtering those live on every frame is what made the
- * section lag. Starts only when `active`.
+ * A photo shrunk to the size it is shown at and printed once, on two small
+ * canvases (black and white, and full colour for hover). The uploaded originals
+ * can be camera-sized (48 MP); filtering those live on every frame is what made
+ * the section lag. Starts only when `active`.
  */
-function RisoPhoto({ src, ink, active }) {
+function RisoPhoto({ src, active }) {
   const box = useRef(null);
   const inked = useRef(null);
   const colour = useRef(null);
@@ -101,7 +99,7 @@ function RisoPhoto({ src, ink, active }) {
       const small = await createImageBitmap(img, { resizeWidth: w, resizeHeight: h, resizeQuality: "high" });
       img.src = "";
       if (cancelled || !inked.current || !colour.current) { small.close(); return; }
-      for (const [canvas, filter] of [[colour.current, "none"], [inked.current, canFilter ? `url(#riso-${ink})` : "none"]]) {
+      for (const [canvas, filter] of [[colour.current, "none"], [inked.current, canFilter ? "url(#riso-mono)" : "none"]]) {
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext("2d");
@@ -112,7 +110,7 @@ function RisoPhoto({ src, ink, active }) {
       setReady(true);
     });
     return () => { cancelled = true; };
-  }, [src, ink, active]);
+  }, [src, active]);
 
   return (
     <span className={`hl-riso__ink${ready ? " is-ready" : ""}${canFilter ? "" : " is-css-filter"}`} ref={box}>
@@ -152,7 +150,6 @@ export default function Gallery() {
         width: `${width}%`,
         ...(height ? { height: `${height}%` } : { aspectRatio: "1" }),
         zIndex: 5 + k,
-        "--riso-ink": `url(#riso-${piece.ink})`,
         "--riso-under": `var(--riso-${piece.under})`,
       },
     };
@@ -193,7 +190,7 @@ export default function Gallery() {
         </h2>
         <p className="hl-riso__label hl-riso__label--issue hl-riso__decor">No. 01 — Things I notice</p>
         <p className="hl-riso__label hl-riso__label--colophon hl-riso__decor">
-          {photos.length > 0 && `${photos.length} frames · `}shot on a phone<br />printed in blue, orange &amp; purple
+          {photos.length > 0 && `${photos.length} frames · `}shot on a phone<br />black &amp; white, hover for colour
         </p>
         <p className="hl-riso__note hl-riso__decor" aria-hidden="true">look at the light here ↖</p>
         {STARS[layout].map(([ink, left, top, size]) => <Star ink={ink} left={left} top={top} size={size} key={`${ink}${left}`} />)}
@@ -209,7 +206,7 @@ export default function Gallery() {
             key={k}
           >
             <span className="hl-riso__under" />
-            <RisoPhoto src={piece.photo?.src} ink={piece.ink} active={near} key={`${layout}-${piece.photo?.src}`} />
+            <RisoPhoto src={piece.photo?.src} active={near} key={`${layout}-${piece.photo?.src}`} />
           </button>
         ))}
 

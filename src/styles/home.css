@@ -164,8 +164,8 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-ring__copy p { margin: 28px 0 24px; color: #444; }
 
 /* ---------- Through my lens: a riso-printed zine cover ---------- */
-/* Photos are cut into shapes and printed in one ink with a second ink off-register
-   behind. The ink is baked into small canvases once (see RisoPhoto), and the grain
+/* Photos are cut into shapes and printed in black and white with a colour edge
+   off-register behind. The print is baked into small canvases once (see RisoPhoto), and the grain
    sits on its own layer, so scrolling only moves layers already painted. */
 .hl-riso { --riso-blue: #0078bf; --riso-orange: #ff4820; --riso-purple: #7a25f9; position: relative; height: 250vh; }
 .hl-riso__defs { position: absolute; width: 0; height: 0; }
@@ -181,7 +181,7 @@ button.hl-pill { padding: 0; border: 0; background: none; color: inherit; font: 
 .hl-riso__ink { overflow: hidden; background: #f7f3ee; }
 .hl-riso__ink canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
 .hl-riso__ink.is-ready .hl-riso__inked { opacity: 1; }
-.hl-riso__ink.is-css-filter .hl-riso__inked { filter: var(--riso-ink); }
+.hl-riso__ink.is-css-filter .hl-riso__inked { filter: url(#riso-mono); }
 .hl-riso__piece:hover .is-ready .hl-riso__colour, .hl-riso__piece:focus-visible .is-ready .hl-riso__colour { opacity: 1; }
 .hl-riso__piece--circle > * { border-radius: 50%; }
 .hl-riso__piece--arch > * { border-radius: 999px 999px 6px 6px; }
