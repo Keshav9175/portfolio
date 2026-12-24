@@ -31,7 +31,10 @@ export const socialLinks = [
 
 export const aboutMe = {
   hello: "I'm Keshav, a UI/UX designer and frontend developer.",
-  text: "I love creating clean, user-focused digital experiences. I blend creativity with function to design interfaces that look good and are easy to use, then bring them to life in code.",
+  // A getter, so the years are counted when the page shows it, not when this file loads.
+  get text() {
+    return `For ${yearsOfExperience()}+ years I've been creating clean, user-focused digital experiences. I blend creativity with function to design interfaces that look good and are easy to use, then bring them to life in code.`;
+  },
   // Sticky notes on the desk, with their starting positions.
   notes: [
     { title: "I design with", items: ["Claude", "Figma", "Illustrator"], color: "#ffe45c", left: "77%", top: "7%", tilt: 5 },
